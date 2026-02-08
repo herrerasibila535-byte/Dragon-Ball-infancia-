@@ -1,0 +1,1708 @@
+<html lang="es"><head>
+<meta charset="UTF-8">
+<title>Dragon Ball · Archivo Vivo del Multiverso Ultra</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+:root{
+ --bg:#05050b;
+ --grid:rgba(255,255,255,.035);
+ --gold:#ffd166;
+ --red:#ff2d2d;
+ --blue:#7cf6ff;
+ --purple:#b794f6;
+ --green:#4ade80;
+ --orange:#ff9500;
+ --ink:#eaeaff;
+ --card-bg:rgba(10,10,25,.85);
+ --glass-bg:rgba(255,255,255,.05);
+}
+
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+ font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+ color:var(--ink);
+ background:var(--bg);
+ overflow-x:hidden;
+ position:relative;
+}
+
+/* ANIMATED BACKGROUND */
+.bg-container{
+ position:fixed;
+ inset:0;
+ z-index:-1;
+ overflow:hidden;
+}
+
+.grid-bg{
+ position:absolute;
+ inset:0;
+ background:
+  linear-gradient(var(--grid) 1px, transparent 1px),
+  linear-gradient(90deg,var(--grid) 1px, transparent 1px);
+ background-size:40px 40px;
+ animation:gridMove 20s linear infinite;
+}
+
+@keyframes gridMove{
+ 0%{transform:translate(0,0)}
+ 100%{transform:translate(40px,40px)}
+}
+
+/* PARTICLE SYSTEM */
+.particles{
+ position:absolute;
+ inset:0;
+ overflow:hidden;
+ pointer-events:none;
+}
+
+.particle{
+ position:absolute;
+ background:radial-gradient(circle,var(--gold) 0%, transparent 70%);
+ border-radius:50%;
+ animation:float 15s infinite ease-in-out;
+ opacity:.3;
+}
+
+@keyframes float{
+ 0%,100%{transform:translateY(0) translateX(0) scale(1)}
+ 25%{transform:translateY(-100px) translateX(50px) scale(1.2)}
+ 50%{transform:translateY(-200px) translateX(-50px) scale(.8)}
+ 75%{transform:translateY(-100px) translateX(100px) scale(1.1)}
+}
+
+/* ENERGY WAVES */
+.energy-wave{
+ position:absolute;
+ width:200%;
+ height:200px;
+ background:linear-gradient(90deg,
+  transparent 0%,
+  rgba(255,209,102,.1) 25%,
+  rgba(124,246,255,.15) 50%,
+  rgba(183,148,246,.1) 75%,
+  transparent 100%
+ );
+ animation:wave 12s linear infinite;
+ opacity:.4;
+}
+
+@keyframes wave{
+ 0%{transform:translateX(-100%) skewY(-2deg)}
+ 100%{transform:translateX(100%) skewY(-2deg)}
+}
+
+/* HEADER WITH PARALLAX */
+header{
+ padding:clamp(2rem,6vw,4rem) 1.5rem;
+ text-align:center;
+ position:relative;
+ overflow:hidden;
+}
+
+.header-bg{
+ position:absolute;
+ inset:0;
+ background:
+  radial-gradient(ellipse at top,rgba(255,209,102,.15),transparent 60%),
+  radial-gradient(ellipse at bottom,rgba(255,45,45,.1),transparent 60%);
+ z-index:0;
+}
+
+.title{
+ font-size:clamp(3rem,12vw,6rem);
+ font-weight:900;
+ letter-spacing:.25em;
+ background:linear-gradient(135deg,var(--gold) 0%,var(--orange) 50%,var(--red) 100%);
+ -webkit-background-clip:text;
+ background-clip:text;
+ -webkit-text-fill-color:transparent;
+ position:relative;
+ z-index:1;
+ text-shadow:none;
+ filter:drop-shadow(0 0 30px rgba(255,209,102,.6));
+ animation:titlePulse 4s ease-in-out infinite;
+}
+
+@keyframes titlePulse{
+ 0%,100%{filter:drop-shadow(0 0 30px rgba(255,209,102,.6)) scale(1)}
+ 50%{filter:drop-shadow(0 0 50px rgba(255,209,102,.9)) scale(1.02)}
+}
+
+.subtitle{
+ font-size:clamp(1rem,3vw,1.4rem);
+ letter-spacing:.2em;
+ margin-top:1rem;
+ position:relative;
+ z-index:1;
+ background:var(--glass-bg);
+ backdrop-filter:blur(20px);
+ border:2px solid rgba(255,209,102,.3);
+ border-radius:50px;
+ padding:.8rem 2rem;
+ display:inline-block;
+ box-shadow:0 8px 32px rgba(0,0,0,.3);
+}
+
+/* GLASSMORPHISM CARDS */
+.glass-card{
+ background:var(--glass-bg);
+ backdrop-filter:blur(20px) saturate(180%);
+ border:1px solid rgba(255,255,255,.1);
+ border-radius:20px;
+ box-shadow:0 8px 32px rgba(0,0,0,.4);
+}
+
+/* SEARCH BOX */
+.searchBox{
+ margin:2rem 1.5rem;
+ display:grid;
+ gap:1rem;
+ grid-template-columns:1fr;
+ position:relative;
+ z-index:10;
+}
+
+@media(min-width:600px){
+ .searchBox{grid-template-columns:1fr 220px}
+}
+
+.search-wrapper{
+ position:relative;
+}
+
+.search-icon{
+ position:absolute;
+ left:1.2rem;
+ top:50%;
+ transform:translateY(-50%);
+ font-size:1.2rem;
+ opacity:.5;
+ pointer-events:none;
+}
+
+.searchBox input,
+.searchBox select{
+ width:100%;
+ padding:1rem 1rem 1rem 3rem;
+ border-radius:16px;
+ background:var(--glass-bg);
+ backdrop-filter:blur(20px);
+ border:2px solid rgba(255,209,102,.2);
+ color:var(--ink);
+ font-size:1rem;
+ transition:all .4s cubic-bezier(.4,0,.2,1);
+ box-shadow:0 4px 20px rgba(0,0,0,.2);
+}
+
+.searchBox select{
+ padding-left:1rem;
+}
+
+.searchBox input:focus,
+.searchBox select:focus{
+ outline:none;
+ border-color:var(--gold);
+ background:rgba(255,209,102,.05);
+ box-shadow:0 8px 30px rgba(255,209,102,.3),0 0 0 4px rgba(255,209,102,.1);
+ transform:translateY(-2px);
+}
+
+.searchBox input::placeholder{
+ color:rgba(234,234,255,.4);
+}
+
+/* SECTIONS */
+.section{
+ padding:3rem 1.5rem;
+ position:relative;
+}
+
+.section-header{
+ display:flex;
+ align-items:center;
+ gap:1rem;
+ margin-bottom:2rem;
+}
+
+.section-icon{
+ font-size:2rem;
+ filter:drop-shadow(0 0 10px currentColor);
+}
+
+.section h3{
+ font-size:clamp(1rem,2.5vw,1.3rem);
+ letter-spacing:.3em;
+ text-transform:uppercase;
+ background:linear-gradient(90deg,var(--blue),var(--purple));
+ -webkit-background-clip:text;
+ background-clip:text;
+ -webkit-text-fill-color:transparent;
+ font-weight:800;
+}
+
+/* SCROLL ROW WITH ENHANCED CARDS */
+.scrollRow{
+ display:flex;
+ gap:1.5rem;
+ overflow-x:auto;
+ scroll-snap-type:x mandatory;
+ padding-bottom:1rem;
+ scrollbar-width:thin;
+ scrollbar-color:var(--gold) transparent;
+}
+
+.scrollRow::-webkit-scrollbar{height:8px}
+.scrollRow::-webkit-scrollbar-track{background:rgba(255,255,255,.05);border-radius:10px}
+.scrollRow::-webkit-scrollbar-thumb{
+ background:linear-gradient(90deg,var(--gold),var(--orange));
+ border-radius:10px;
+}
+
+/* MEDIA CARDS WITH 3D EFFECTS */
+.mediaCard{
+ min-width:clamp(220px,48vw,320px);
+ height:clamp(160px,35vh,220px);
+ border-radius:20px;
+ overflow:hidden;
+ position:relative;
+ scroll-snap-align:start;
+ cursor:pointer;
+ transition:all .5s cubic-bezier(.4,0,.2,1);
+ transform-style:preserve-3d;
+ perspective:1000px;
+}
+
+.mediaCard::before{
+ content:'';
+ position:absolute;
+ inset:0;
+ background:linear-gradient(135deg,rgba(255,209,102,.2),rgba(255,45,45,.2));
+ opacity:0;
+ transition:opacity .5s;
+ z-index:1;
+ pointer-events:none;
+}
+
+.mediaCard:hover{
+ transform:translateY(-12px) scale(1.05) rotateX(5deg);
+ box-shadow:
+  0 20px 60px rgba(0,0,0,.6),
+  0 0 40px rgba(255,209,102,.4),
+  inset 0 0 0 2px rgba(255,209,102,.5);
+}
+
+.mediaCard:hover::before{
+ opacity:1;
+}
+
+.mediaCard video,
+.mediaCard img{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+ transition:transform .8s cubic-bezier(.4,0,.2,1);
+}
+
+.mediaCard:hover video,
+.mediaCard:hover img{
+ transform:scale(1.2);
+}
+
+.mediaLabel{
+ position:absolute;
+ bottom:0;
+ left:0;
+ right:0;
+ padding:1rem;
+ background:linear-gradient(transparent,rgba(0,0,0,.95));
+ font-size:clamp(.85rem,2vw,1rem);
+ font-weight:700;
+ z-index:2;
+ transform:translateY(0);
+ transition:transform .4s;
+}
+
+.mediaCard:hover .mediaLabel{
+ transform:translateY(-5px);
+}
+
+/* ANIMATED CHARACTERS WITH GLOW */
+.characters{
+ display:flex;
+ gap:1.5rem;
+ overflow-x:auto;
+ padding-bottom:1rem;
+}
+
+.char-wrapper{
+ position:relative;
+ cursor:pointer;
+}
+
+.char{
+ min-width:clamp(90px,22vw,130px);
+ height:clamp(90px,22vw,130px);
+ border-radius:50%;
+ border:4px solid var(--gold);
+ object-fit:cover;
+ background:#000;
+ transition:all .6s cubic-bezier(.34,1.56,.64,1);
+ box-shadow:
+  0 0 30px rgba(255,209,102,.6),
+  inset 0 0 30px rgba(255,209,102,.2);
+ position:relative;
+}
+
+.char::before{
+ content:'';
+ position:absolute;
+ inset:-8px;
+ border-radius:50%;
+ background:conic-gradient(
+  var(--gold),var(--orange),var(--red),var(--purple),var(--blue),var(--gold)
+ );
+ opacity:0;
+ transition:opacity .6s;
+ z-index:-1;
+ animation:rotate 4s linear infinite;
+}
+
+@keyframes rotate{
+ 0%{transform:rotate(0deg)}
+ 100%{transform:rotate(360deg)}
+}
+
+.char:hover{
+ transform:scale(1.25) rotate(10deg);
+ border-color:var(--blue);
+ box-shadow:
+  0 0 50px rgba(124,246,255,.9),
+  0 0 100px rgba(124,246,255,.4),
+  inset 0 0 40px rgba(124,246,255,.3);
+}
+
+.char:hover::before{
+ opacity:1;
+}
+
+.char-name{
+ position:absolute;
+ bottom:-30px;
+ left:50%;
+ transform:translateX(-50%);
+ font-size:.75rem;
+ font-weight:700;
+ white-space:nowrap;
+ opacity:0;
+ transition:opacity .4s;
+ background:var(--glass-bg);
+ padding:.3rem .8rem;
+ border-radius:20px;
+ backdrop-filter:blur(10px);
+}
+
+.char-wrapper:hover .char-name{
+ opacity:1;
+}
+
+/* TREE WITH GLASSMORPHISM */
+.tree{
+ background:var(--glass-bg);
+ backdrop-filter:blur(30px) saturate(180%);
+ border-radius:24px;
+ padding:2rem;
+ border:1px solid rgba(255,255,255,.1);
+ box-shadow:
+  0 8px 32px rgba(0,0,0,.4),
+  inset 0 1px 0 rgba(255,255,255,.1);
+}
+
+.tree ul{
+ list-style:none;
+ padding-left:2rem;
+ border-left:3px solid rgba(255,209,102,.2);
+ position:relative;
+}
+
+.tree > ul{
+ border-left:none;
+ padding-left:0;
+}
+
+.tree ul::before{
+ content:'';
+ position:absolute;
+ left:0;
+ top:0;
+ bottom:0;
+ width:3px;
+ background:linear-gradient(180deg,var(--gold),var(--orange),var(--red),var(--purple));
+ opacity:0;
+ transition:opacity .4s;
+}
+
+.tree ul:hover::before{
+ opacity:.6;
+}
+
+.node{
+ background:none;
+ border:none;
+ color:var(--gold);
+ font-weight:700;
+ font-size:clamp(.95rem,2.5vw,1.1rem);
+ cursor:pointer;
+ padding:.6rem 1rem;
+ display:inline-flex;
+ align-items:center;
+ gap:.7rem;
+ transition:all .4s cubic-bezier(.4,0,.2,1);
+ position:relative;
+ border-radius:12px;
+}
+
+.node::before{
+ content:'▸';
+ transition:transform .4s;
+ font-size:1.2rem;
+}
+
+.node.expanded::before{
+ transform:rotate(90deg);
+}
+
+.node::after{
+ content:'';
+ position:absolute;
+ inset:0;
+ background:linear-gradient(90deg,transparent,rgba(255,209,102,.1),transparent);
+ opacity:0;
+ transition:opacity .4s;
+ border-radius:12px;
+ z-index:-1;
+}
+
+.node:hover{
+ color:var(--blue);
+ text-shadow:0 0 15px var(--blue);
+ transform:translateX(10px);
+ background:rgba(124,246,255,.05);
+}
+
+.node:hover::after{
+ opacity:1;
+}
+
+.node.match{
+ color:var(--blue);
+ text-shadow:0 0 20px var(--blue);
+ background:rgba(124,246,255,.1);
+ animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+ 0%,100%{opacity:1;transform:scale(1)}
+ 50%{opacity:.8;transform:scale(1.05)}
+}
+
+.branch{
+ max-height:0;
+ overflow:hidden;
+ opacity:0;
+ transition:all .6s cubic-bezier(.4,0,.2,1);
+ padding-left:1.5rem;
+ margin-top:0;
+}
+
+.branch.open{
+ max-height:1000px;
+ opacity:1;
+ margin-top:.8rem;
+}
+
+.branch li{
+ padding:.5rem 0;
+ font-size:clamp(.9rem,2.2vw,1rem);
+ color:rgba(234,234,255,.85);
+ line-height:1.6;
+ position:relative;
+ padding-left:1.5rem;
+}
+
+.branch li::before{
+ content:'◆';
+ position:absolute;
+ left:0;
+ color:var(--gold);
+ font-size:.7rem;
+ opacity:.5;
+}
+
+.hidden{display:none!important}
+
+/* GALLERY WITH MASONRY EFFECT */
+.gallery{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(clamp(140px,32vw,180px),1fr));
+ gap:1.5rem;
+ perspective:1000px;
+}
+
+.gallery-item{
+ position:relative;
+ overflow:hidden;
+ border-radius:20px;
+ cursor:pointer;
+ transition:all .6s cubic-bezier(.34,1.56,.64,1);
+ transform-style:preserve-3d;
+}
+
+.gallery-item::before{
+ content:'';
+ position:absolute;
+ inset:0;
+ background:linear-gradient(135deg,rgba(255,209,102,.3),rgba(124,246,255,.3));
+ opacity:0;
+ transition:opacity .5s;
+ z-index:2;
+ pointer-events:none;
+}
+
+.gallery-item:hover{
+ transform:translateY(-15px) rotateY(5deg) rotateX(5deg) scale(1.08);
+ box-shadow:0 25px 60px rgba(0,0,0,.6),0 0 50px rgba(255,209,102,.5);
+ z-index:10;
+}
+
+.gallery-item:hover::before{
+ opacity:1;
+}
+
+.gallery video,
+.gallery img{
+ width:100%;
+ aspect-ratio:1;
+ object-fit:cover;
+ transition:transform .8s;
+}
+
+.gallery-item:hover video,
+.gallery-item:hover img{
+ transform:scale(1.2) rotate(2deg);
+}
+
+.gallery-overlay{
+ position:absolute;
+ inset:0;
+ background:linear-gradient(transparent 50%,rgba(0,0,0,.9));
+ display:flex;
+ align-items:flex-end;
+ padding:1rem;
+ opacity:0;
+ transition:opacity .5s;
+ z-index:3;
+}
+
+.gallery-item:hover .gallery-overlay{
+ opacity:1;
+}
+
+.gallery-text{
+ font-size:.85rem;
+ font-weight:600;
+ color:var(--gold);
+}
+
+/* CHRONICLE WITH ADVANCED EFFECTS */
+#chronicle{
+ position:fixed;
+ bottom:0;
+ left:0;
+ right:0;
+ background:
+  linear-gradient(transparent,rgba(5,5,20,.98)),
+  radial-gradient(ellipse at bottom,rgba(255,209,102,.1),transparent 70%);
+ backdrop-filter:blur(30px) saturate(180%);
+ border-top:3px solid var(--gold);
+ padding:1.5rem;
+ display:none;
+ z-index:100;
+ animation:slideUp .6s cubic-bezier(.34,1.56,.64,1);
+ box-shadow:
+  0 -20px 60px rgba(0,0,0,.7),
+  inset 0 1px 0 rgba(255,209,102,.3);
+}
+
+@keyframes slideUp{
+ from{transform:translateY(100%);opacity:0}
+ to{transform:translateY(0);opacity:1}
+}
+
+.chronicle-content{
+ max-width:1000px;
+ margin:0 auto;
+}
+
+.chronicle-header{
+ display:flex;
+ align-items:center;
+ gap:1rem;
+ margin-bottom:1rem;
+ font-size:clamp(.9rem,2.2vw,1.1rem);
+ color:var(--gold);
+ font-weight:800;
+ letter-spacing:.12em;
+}
+
+.chronicle-icon{
+ font-size:2rem;
+ animation:float2 3s ease-in-out infinite;
+ filter:drop-shadow(0 0 10px var(--gold));
+}
+
+@keyframes float2{
+ 0%,100%{transform:translateY(0) rotate(0deg)}
+ 50%{transform:translateY(-8px) rotate(5deg)}
+}
+
+.chronicle-text{
+ font-size:clamp(1rem,2.6vw,1.2rem);
+ line-height:1.8;
+ color:rgba(234,234,255,.95);
+ font-style:italic;
+ letter-spacing:.03em;
+ text-shadow:0 2px 10px rgba(0,0,0,.5);
+}
+
+/* UNIVERSE BADGES */
+.universe-badge{
+ display:inline-flex;
+ align-items:center;
+ gap:.4rem;
+ padding:.4rem .8rem;
+ border-radius:20px;
+ font-size:.75rem;
+ font-weight:800;
+ letter-spacing:.1em;
+ margin-left:.6rem;
+ backdrop-filter:blur(10px);
+ border:1px solid currentColor;
+ box-shadow:0 4px 15px currentColor;
+}
+
+.universe-badge.DBZ{
+ background:rgba(255,45,45,.2);
+ color:var(--red);
+}
+
+.universe-badge.SUPER{
+ background:rgba(124,246,255,.2);
+ color:var(--blue);
+}
+
+.universe-badge.GT{
+ background:rgba(183,148,246,.2);
+ color:var(--purple);
+}
+
+.universe-badge.ORIGINAL{
+ background:rgba(74,222,128,.2);
+ color:var(--green);
+}
+
+/* EXPORT BUTTON */
+.export-btn{
+ position:fixed;
+ top:1.5rem;
+ right:1.5rem;
+ background:var(--glass-bg);
+ backdrop-filter:blur(20px);
+ border:2px solid var(--gold);
+ color:var(--gold);
+ padding:.9rem 1.5rem;
+ border-radius:50px;
+ font-weight:800;
+ font-size:.9rem;
+ cursor:pointer;
+ transition:all .5s cubic-bezier(.34,1.56,.64,1);
+ z-index:50;
+ letter-spacing:.08em;
+ box-shadow:0 4px 20px rgba(0,0,0,.3);
+}
+
+.export-btn:hover{
+ background:var(--gold);
+ color:var(--bg);
+ box-shadow:
+  0 8px 30px rgba(255,209,102,.6),
+  0 0 40px rgba(255,209,102,.4);
+ transform:scale(1.1) translateY(-3px);
+}
+
+.export-btn:active{
+ transform:scale(.95) translateY(0);
+}
+
+/* STATS CARD */
+.stats-card{
+ background:var(--glass-bg);
+ backdrop-filter:blur(20px);
+ border-radius:20px;
+ padding:1.5rem;
+ border:1px solid rgba(255,255,255,.1);
+ box-shadow:0 8px 32px rgba(0,0,0,.4);
+ margin:2rem 1.5rem;
+}
+
+.stats-grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+ gap:1.5rem;
+ margin-top:1rem;
+}
+
+.stat-item{
+ text-align:center;
+}
+
+.stat-value{
+ font-size:clamp(2rem,5vw,3rem);
+ font-weight:900;
+ background:linear-gradient(135deg,var(--gold),var(--orange));
+ -webkit-background-clip:text;
+ background-clip:text;
+ -webkit-text-fill-color:transparent;
+ display:block;
+}
+
+.stat-label{
+ font-size:.85rem;
+ opacity:.7;
+ margin-top:.5rem;
+ letter-spacing:.1em;
+}
+
+/* CORRUPT MODE ENHANCED */
+body.corrupt{
+ animation:shake .08s infinite,colorDistort 2.5s;
+}
+
+body.corrupt .bg-container::before{
+ content:'';
+ position:fixed;
+ inset:0;
+ background:
+  repeating-linear-gradient(0deg,rgba(255,0,0,.08) 0px,transparent 2px,transparent 4px,rgba(255,0,0,.08) 4px),
+  repeating-linear-gradient(90deg,rgba(0,255,0,.06) 0px,transparent 2px,transparent 4px,rgba(0,255,0,.06) 4px);
+ pointer-events:none;
+ z-index:9999;
+ animation:scanlines .08s linear infinite;
+}
+
+body.corrupt .title{
+ animation:glitchText .5s infinite;
+}
+
+@keyframes shake{
+ 0%,100%{transform:translate(0,0) rotate(0)}
+ 25%{transform:translate(-3px,2px) rotate(-.8deg)}
+ 50%{transform:translate(3px,-2px) rotate(.8deg)}
+ 75%{transform:translate(-2px,-3px) rotate(-.5deg)}
+}
+
+@keyframes colorDistort{
+ 0%,100%{filter:contrast(1) saturate(1) hue-rotate(0deg)}
+ 50%{filter:contrast(1.8) saturate(2.5) hue-rotate(45deg)}
+}
+
+@keyframes scanlines{
+ 0%{transform:translateY(0)}
+ 100%{transform:translateY(4px)}
+}
+
+@keyframes glitchText{
+ 0%{text-shadow:2px 2px var(--red),-2px -2px var(--blue)}
+ 25%{text-shadow:-2px 2px var(--blue),2px -2px var(--green)}
+ 50%{text-shadow:2px -2px var(--green),-2px 2px var(--red)}
+ 75%{text-shadow:-2px -2px var(--red),2px 2px var(--blue)}
+}
+
+/* MODAL FOR FULLSCREEN */
+.modal{
+ position:fixed;
+ inset:0;
+ background:rgba(0,0,0,.95);
+ backdrop-filter:blur(20px);
+ z-index:200;
+ display:none;
+ align-items:center;
+ justify-content:center;
+ padding:2rem;
+ animation:fadeIn .4s;
+}
+
+@keyframes fadeIn{
+ from{opacity:0}
+ to{opacity:1}
+}
+
+.modal-content{
+ max-width:90vw;
+ max-height:90vh;
+ border-radius:20px;
+ overflow:hidden;
+ box-shadow:0 0 100px rgba(255,209,102,.5);
+ position:relative;
+}
+
+.modal-content img,
+.modal-content video{
+ width:100%;
+ height:100%;
+ object-fit:contain;
+}
+
+.modal-close{
+ position:absolute;
+ top:1rem;
+ right:1rem;
+ background:rgba(255,255,255,.2);
+ backdrop-filter:blur(10px);
+ border:none;
+ color:white;
+ font-size:2rem;
+ width:50px;
+ height:50px;
+ border-radius:50%;
+ cursor:pointer;
+ transition:all .3s;
+}
+
+.modal-close:hover{
+ background:var(--red);
+ transform:rotate(90deg);
+}
+
+/* LOADING ANIMATION */
+.loading{
+ text-align:center;
+ padding:3rem;
+ color:var(--gold);
+ font-size:1.2rem;
+}
+
+.loading::after{
+ content:'';
+ display:inline-block;
+ width:40px;
+ height:40px;
+ border:4px solid rgba(255,209,102,.3);
+ border-top-color:var(--gold);
+ border-radius:50%;
+ animation:spin 1s linear infinite;
+ margin-left:1rem;
+ vertical-align:middle;
+}
+
+@keyframes spin{
+ to{transform:rotate(360deg)}
+}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+ .section{padding:2rem 1rem}
+ .tree{padding:1.5rem}
+ .stats-card{margin:1.5rem 1rem}
+}
+
+/* CUSTOM CURSOR EFFECT */
+body{
+ cursor:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20"><circle cx="10" cy="10" r="8" fill="rgba(255,209,102,.5)" stroke="rgb(255,209,102)" stroke-width="2"/></svg>') 10 10,auto;
+}
+
+.mediaCard,.char,.node,button{
+ cursor:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24"><circle cx="12" cy="12" r="10" fill="rgba(124,246,255,.7)" stroke="rgb(124,246,255)" stroke-width="2"/></svg>') 12 12,pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- ANIMATED BACKGROUND -->
+<div class="bg-container">
+ <div class="grid-bg"></div>
+ <div class="particles" id="particles"><div class="particle" style="height: 5.74767px; width: 5.74767px; left: 90.3744%; top: 38.2215%; animation-delay: 7.67054s; animation-duration: 10.3954s;"></div><div class="particle" style="height: 2.80411px; width: 2.80411px; left: 14.3738%; top: 20.541%; animation-delay: 2.43668s; animation-duration: 12.56s;"></div><div class="particle" style="height: 2.29367px; width: 2.29367px; left: 93.2373%; top: 77.749%; animation-delay: 13.747s; animation-duration: 12.537s;"></div><div class="particle" style="height: 2.04461px; width: 2.04461px; left: 13.5174%; top: 56.0953%; animation-delay: 4.69405s; animation-duration: 17.3436s;"></div><div class="particle" style="height: 3.02519px; width: 3.02519px; left: 76.2425%; top: 70.3698%; animation-delay: 5.8423s; animation-duration: 19.2685s;"></div><div class="particle" style="height: 5.37269px; width: 5.37269px; left: 98.0507%; top: 96.1066%; animation-delay: 5.26382s; animation-duration: 19.1588s;"></div><div class="particle" style="height: 3.79814px; width: 3.79814px; left: 23.1502%; top: 62.9946%; animation-delay: 9.92233s; animation-duration: 18.5107s;"></div><div class="particle" style="height: 3.62473px; width: 3.62473px; left: 45.0596%; top: 69.8789%; animation-delay: 7.40242s; animation-duration: 16.8745s;"></div><div class="particle" style="height: 3.41507px; width: 3.41507px; left: 96.4857%; top: 45.9505%; animation-delay: 5.72788s; animation-duration: 14.3675s;"></div><div class="particle" style="height: 5.01561px; width: 5.01561px; left: 97.8901%; top: 32.9106%; animation-delay: 12.2974s; animation-duration: 14.4933s;"></div><div class="particle" style="height: 3.17986px; width: 3.17986px; left: 15.3535%; top: 1.21788%; animation-delay: 7.04875s; animation-duration: 15.6885s;"></div><div class="particle" style="height: 2.21438px; width: 2.21438px; left: 58.6903%; top: 64.4419%; animation-delay: 9.842s; animation-duration: 10.9404s;"></div><div class="particle" style="height: 4.95876px; width: 4.95876px; left: 23.7205%; top: 64.9974%; animation-delay: 11.4285s; animation-duration: 15.9214s;"></div><div class="particle" style="height: 3.68988px; width: 3.68988px; left: 71.6837%; top: 86.2105%; animation-delay: 10.6861s; animation-duration: 10.7902s;"></div><div class="particle" style="height: 3.79192px; width: 3.79192px; left: 77.0254%; top: 88.5529%; animation-delay: 13.8484s; animation-duration: 12.8034s;"></div><div class="particle" style="height: 5.18764px; width: 5.18764px; left: 66.5311%; top: 41.523%; animation-delay: 9.89081s; animation-duration: 16.8561s;"></div><div class="particle" style="height: 5.84649px; width: 5.84649px; left: 8.2836%; top: 76.0532%; animation-delay: 11.0564s; animation-duration: 19.6067s;"></div><div class="particle" style="height: 5.46898px; width: 5.46898px; left: 40.7843%; top: 93.3968%; animation-delay: 12.2265s; animation-duration: 17.4858s;"></div><div class="particle" style="height: 3.82075px; width: 3.82075px; left: 25.7254%; top: 91.5235%; animation-delay: 3.05264s; animation-duration: 13.8908s;"></div><div class="particle" style="height: 3.19634px; width: 3.19634px; left: 6.00846%; top: 17.1857%; animation-delay: 5.93353s; animation-duration: 18.131s;"></div></div>
+ <div class="energy-wave" style="top:10%"></div>
+ <div class="energy-wave" style="top:40%;animation-delay:-4s"></div>
+ <div class="energy-wave" style="top:70%;animation-delay:-8s"></div>
+</div>
+
+<!-- EXPORT BUTTON -->
+<button class="export-btn" onclick="exportArchive()">💾 EXPORTAR</button>
+
+<!-- HEADER -->
+<header>
+ <div class="header-bg"></div>
+ <div class="title" data-parallax="0.5" style="transform: translateY(0px);">DRAGON BALL</div>
+ <div class="subtitle">🌌 Archivo Vivo del Multiverso Ultra</div>
+</header>
+
+<!-- STATS CARD -->
+<div class="stats-card glass-card">
+ <div class="section-header">
+  <span class="section-icon">📊</span>
+  <h3>Estadísticas del Archivo</h3>
+ </div>
+ <div class="stats-grid">
+  <div class="stat-item">
+   <span class="stat-value" id="statPersonajes">9</span>
+   <span class="stat-label">PERSONAJES</span>
+  </div>
+  <div class="stat-item">
+   <span class="stat-value" id="statUniversos">4</span>
+   <span class="stat-label">UNIVERSOS</span>
+  </div>
+  <div class="stat-item">
+   <span class="stat-value" id="statMedia">20+</span>
+   <span class="stat-label">MEDIA</span>
+  </div>
+  <div class="stat-item">
+   <span class="stat-value" id="statPoder">∞</span>
+   <span class="stat-label">PODER</span>
+  </div>
+ </div>
+</div>
+
+<!-- SEARCH BOX -->
+<div class="searchBox">
+ <div class="search-wrapper">
+  <span class="search-icon">🔍</span>
+  <input id="q" type="text" placeholder="Buscar personajes, transformaciones, técnicas..." autocomplete="off">
+ </div>
+ <select id="filter">
+  <option value="all">🌍 Todos los Universos</option>
+  <option value="ORIGINAL">🐉 Dragon Ball Original</option>
+  <option value="DBZ">⚡ Dragon Ball Z</option>
+  <option value="SUPER">🔥 Dragon Ball Super</option>
+  <option value="GT">🌟 Dragon Ball GT</option>
+ </select>
+</div>
+
+<!-- SAGAS SECTION -->
+<div class="section">
+ <div class="section-header">
+  <span class="section-icon">📺</span>
+  <h3>Sagas Épicas</h3>
+ </div>
+ <div class="scrollRow" id="sagas"><div class="mediaCard" style="animation-delay: 0s;"><video src="https://cdn.coverr.co/videos/coverr-energy-burst-1534/1080p.mp4" loop="" playsinline=""></video><div class="mediaLabel">Transformación Ultra Instinto<span class="universe-badge DBZ">DBZ</span></div></div><div class="mediaCard" style="animation-delay: 0.1s;"><img src="https://media.giphy.com/media/12KDixncjK6l7G/giphy.gif" alt="Kamehameha x10"><div class="mediaLabel">Kamehameha x10<span class="universe-badge DBZ">DBZ</span></div></div><div class="mediaCard" style="animation-delay: 0.2s;"><img src="https://media.giphy.com/media/3oEdv7Xt5JLoDkNdEQ/giphy.gif" alt="Spirit Bomb Definitiva"><div class="mediaLabel">Spirit Bomb Definitiva<span class="universe-badge DBZ">DBZ</span></div></div><div class="mediaCard" style="animation-delay: 0.3s;"><video src="https://cdn.coverr.co/videos/coverr-blue-energy-field-9267/1080p.mp4" loop="" playsinline=""></video><div class="mediaLabel">Aura SSJ Blue<span class="universe-badge DBZ">DBZ</span></div></div><div class="mediaCard" style="animation-delay: 0s;"><img src="https://media.giphy.com/media/l0HlG6dGZt2kqk1nG/giphy.gif" alt="Final Flash Devastador"><div class="mediaLabel">Final Flash Devastador<span class="universe-badge SUPER">SUPER</span></div></div><div class="mediaCard" style="animation-delay: 0.1s;"><img src="https://media.giphy.com/media/3oEjI1erPMTMBFmNHi/giphy.gif" alt="Galick Gun"><div class="mediaLabel">Galick Gun<span class="universe-badge SUPER">SUPER</span></div></div><div class="mediaCard" style="animation-delay: 0.2s;"><video src="https://cdn.coverr.co/videos/coverr-purple-energy-explosion-9266/1080p.mp4" loop="" playsinline=""></video><div class="mediaLabel">Ultra Ego Awakening<span class="universe-badge SUPER">SUPER</span></div></div><div class="mediaCard" style="animation-delay: 0.3s;"><img src="https://media.giphy.com/media/nbAGORuTFaNgY/giphy.gif" alt="Big Bang Attack"><div class="mediaLabel">Big Bang Attack<span class="universe-badge SUPER">SUPER</span></div></div><div class="mediaCard" style="animation-delay: 0s;"><img src="https://media.giphy.com/media/3o6ZtpxSZbQRRnwCKQ/giphy.gif" alt="SSJ4 Transformation"><div class="mediaLabel">SSJ4 Transformation<span class="universe-badge GT">GT</span></div></div><div class="mediaCard" style="animation-delay: 0.1s;"><video src="https://cdn.coverr.co/videos/coverr-red-energy-waves-9264/1080p.mp4" loop="" playsinline=""></video><div class="mediaLabel">Dragon Fist Supreme<span class="universe-badge GT">GT</span></div></div><div class="mediaCard" style="animation-delay: 0.2s;"><img src="https://media.giphy.com/media/oBJ3Td8jkvA76/giphy.gif" alt="Golden Ozaru"><div class="mediaLabel">Golden Ozaru<span class="universe-badge GT">GT</span></div></div><div class="mediaCard" style="animation-delay: 0s;"><img src="https://media.giphy.com/media/26FxGPtjnVeS6qiJ2/giphy.gif" alt="Father-Son Kamehameha"><div class="mediaLabel">Father-Son Kamehameha<span class="universe-badge DBZ">DBZ</span></div></div><div class="mediaCard" style="animation-delay: 0.1s;"><video src="https://cdn.coverr.co/videos/coverr-lightning-bolt-strike-1080-7337/1080p.mp4" loop="" playsinline=""></video><div class="mediaLabel">Beast Awakening<span class="universe-badge DBZ">DBZ</span></div></div><div class="mediaCard" style="animation-delay: 0.2s;"><img src="https://media.giphy.com/media/3oriNZoNvn73MZaFYk/giphy.gif" alt="SSJ2 Power"><div class="mediaLabel">SSJ2 Power<span class="universe-badge DBZ">DBZ</span></div></div><div class="mediaCard" style="animation-delay: 0s;"><img src="https://media.giphy.com/media/QWw4hc5gTnJhY0BUI3/giphy.gif" alt="Special Beam Cannon"><div class="mediaLabel">Special Beam Cannon<span class="universe-badge ORIGINAL">ORIGINAL</span></div></div><div class="mediaCard" style="animation-delay: 0.1s;"><video src="https://cdn.coverr.co/videos/coverr-green-energy-field-9265/1080p.mp4" loop="" playsinline=""></video><div class="mediaLabel">Orange Power<span class="universe-badge ORIGINAL">ORIGINAL</span></div></div><div class="mediaCard" style="animation-delay: 0.2s;"><img src="https://media.giphy.com/media/xUOxf8DXXb0CQzlK8M/giphy.gif" alt="Hellzone Grenade"><div class="mediaLabel">Hellzone Grenade<span class="universe-badge ORIGINAL">ORIGINAL</span></div></div><div class="mediaCard" style="animation-delay: 0s;"><img src="https://media.giphy.com/media/xT8qBgvOUl9mj2fe6c/giphy.gif" alt="Burning Attack"><div class="mediaLabel">Burning Attack<span class="universe-badge DBZ">DBZ</span></div></div><div class="mediaCard" style="animation-delay: 0.1s;"><video src="https://cdn.coverr.co/videos/coverr-blue-energy-burst-9263/1080p.mp4" loop="" playsinline=""></video><div class="mediaLabel">Sword of Hope<span class="universe-badge DBZ">DBZ</span></div></div><div class="mediaCard" style="animation-delay: 0.2s;"><img src="https://media.giphy.com/media/l0HlQYjbspIJIRnTW/giphy.gif" alt="Final Flash"><div class="mediaLabel">Final Flash<span class="universe-badge DBZ">DBZ</span></div></div><div class="mediaCard" style="animation-delay: 0s;"><img src="https://media.giphy.com/media/dxIWYNNVx0n60/giphy.gif" alt="Death Beam Barrage"><div class="mediaLabel">Death Beam Barrage<span class="universe-badge DBZ">DBZ</span></div></div><div class="mediaCard" style="animation-delay: 0.1s;"><video src="https://cdn.coverr.co/videos/coverr-purple-nebula-explosion-9262/1080p.mp4" loop="" playsinline=""></video><div class="mediaLabel">Supernova Cósmica<span class="universe-badge DBZ">DBZ</span></div></div><div class="mediaCard" style="animation-delay: 0.2s;"><img src="https://media.giphy.com/media/6nGE3BmUlhs3e/giphy.gif" alt="Golden Transformation"><div class="mediaLabel">Golden Transformation<span class="universe-badge DBZ">DBZ</span></div></div><div class="mediaCard" style="animation-delay: 0s;"><img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZGt6cWR3Nm1vdnFwYzNnbDFtNXRoYnRtdzV5cWN5enl6N3RnazN5ZiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/l0HlHFRbmaZtBRhXG/giphy.gif" alt="Hakai Total"><div class="mediaLabel">Hakai Total<span class="universe-badge SUPER">SUPER</span></div></div><div class="mediaCard" style="animation-delay: 0.1s;"><video src="https://cdn.coverr.co/videos/coverr-cosmic-purple-energy-9261/1080p.mp4" loop="" playsinline=""></video><div class="mediaLabel">Furia Destructiva<span class="universe-badge SUPER">SUPER</span></div></div><div class="mediaCard" style="animation-delay: 0.2s;"><img src="https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif" alt="Energy Ball"><div class="mediaLabel">Energy Ball<span class="universe-badge SUPER">SUPER</span></div></div><div class="mediaCard" style="animation-delay: 0s;"><img src="https://media.giphy.com/media/njYrp176NQsHS/giphy.gif" alt="Solar Kamehameha"><div class="mediaLabel">Solar Kamehameha<span class="universe-badge DBZ">DBZ</span></div></div><div class="mediaCard" style="animation-delay: 0.1s;"><video src="https://cdn.coverr.co/videos/coverr-green-toxic-energy-9260/1080p.mp4" loop="" playsinline=""></video><div class="mediaLabel">Perfect Form Energy<span class="universe-badge DBZ">DBZ</span></div></div><div class="mediaCard" style="animation-delay: 0.2s;"><img src="https://media.giphy.com/media/12E7OmjOir3B8A/giphy.gif" alt="Regeneration"><div class="mediaLabel">Regeneration<span class="universe-badge DBZ">DBZ</span></div></div></div>
+</div>
+
+<!-- CHARACTERS SECTION -->
+<div class="section">
+ <div class="section-header">
+  <span class="section-icon">⭐</span>
+  <h3>Guerreros Legendarios</h3>
+ </div>
+ <div class="characters" id="characters"><div class="char-wrapper" style="animation-delay: 0s;"><img class="char" src="https://i.imgur.com/8DQOssJ.png" alt="Son Goku (Kakarotto)"><div class="char-name">Goku</div></div><div class="char-wrapper" style="animation-delay: 0.1s;"><img class="char" src="https://i.imgur.com/kJ8TYqW.png" alt="Vegeta IV, Príncipe de los Saiyajin"><div class="char-name">Vegeta</div></div><div class="char-wrapper" style="animation-delay: 0.2s;"><img class="char" src="https://i.imgur.com/yN8mP3L.png" alt="Son Goku (Línea Temporal GT)"><div class="char-name">GokuGT</div></div><div class="char-wrapper" style="animation-delay: 0.3s;"><img class="char" src="https://i.imgur.com/vX9KqLm.png" alt="Son Gohan"><div class="char-name">Gohan</div></div><div class="char-wrapper" style="animation-delay: 0.4s;"><img class="char" src="https://i.imgur.com/bLk9XpN.png" alt="Piccolo (Ma Junior)"><div class="char-name">Piccolo</div></div><div class="char-wrapper" style="animation-delay: 0.5s;"><img class="char" src="https://i.imgur.com/xT9mLpQ.png" alt="Trunks Brief (Futuro)"><div class="char-name">Trunks</div></div><div class="char-wrapper" style="animation-delay: 0.6s;"><img class="char" src="https://i.imgur.com/qN7mXpL.png" alt="Freezer (Lord Freezer)"><div class="char-name">Freezer</div></div><div class="char-wrapper" style="animation-delay: 0.7s;"><img class="char" src="https://i.imgur.com/mK9pLxN.png" alt="Lord Beerus, Dios de la Destrucción"><div class="char-name">Beerus</div></div><div class="char-wrapper" style="animation-delay: 0.8s;"><img class="char" src="https://i.imgur.com/vN8pLxQ.png" alt="Cell (Bio-Androide Perfecto)"><div class="char-name">Cell</div></div></div>
+</div>
+
+<!-- TREE SECTION -->
+<div class="section">
+ <div class="section-header">
+  <span class="section-icon">🌳</span>
+  <h3>Árbol del Multiverso</h3>
+ </div>
+ <div id="tree" class="tree"><ul><li><button class="node" data-entity="Goku" data-universe="DBZ">Son Goku (Kakarotto) <span class="universe-badge DBZ">DBZ</span></button><ul class="branch">
+   <li><strong>Poder Máximo:</strong> Ultra Instinto Dominado</li>
+   <li><strong>Nivel de Poder:</strong> ∞</li>
+   <li><strong>Transformaciones:</strong> Kaio-Ken, Super Saiyajin, SSJ2, SSJ3, SSJ God, SSJ Blue, Ultra Instinto</li>
+   <li><strong>Técnicas:</strong> Kamehameha, Genkidama, Teletransportación, Dragon Fist</li>
+   <li><strong>Crónica:</strong> El guerrero Saiyajin que rompió las cadenas del destino. Nacido en el Planeta Vegeta como un guerrero de clase baja, fue enviado a la Tierra donde su corazón puro y su sed insaciable de superación lo convirtieron en el defensor más poderoso del universo. Su Ki trasciende los límites mortales, tocando el dominio de los dioses.</li>
+  </ul></li><li><button class="node" data-entity="Vegeta" data-universe="SUPER">Vegeta IV, Príncipe de los Saiyajin <span class="universe-badge SUPER">SUPER</span></button><ul class="branch">
+   <li><strong>Poder Máximo:</strong> Ultra Ego</li>
+   <li><strong>Nivel de Poder:</strong> 999,999,999</li>
+   <li><strong>Transformaciones:</strong> Super Saiyajin, SSJ2, Majin Vegeta, SSJ God, SSJ Blue, Ultra Ego</li>
+   <li><strong>Técnicas:</strong> Final Flash, Galick Gun, Big Bang Attack, Final Explosion</li>
+   <li><strong>Crónica:</strong> El orgullo hecho carne. Príncipe de una raza extinta, lleva el peso de su linaje como una corona invisible. Su arrogancia esconde una determinación férrea de superar a Kakarotto, no por odio, sino por honor. En las profundidades de su alma guerrera, arde un fuego que nunca se extinguirá.</li>
+  </ul></li><li><button class="node" data-entity="GokuGT" data-universe="GT">Son Goku (Línea Temporal GT) <span class="universe-badge GT">GT</span></button><ul class="branch">
+   <li><strong>Poder Máximo:</strong> Super Saiyajin 4</li>
+   <li><strong>Nivel de Poder:</strong> 800,000,000</li>
+   <li><strong>Transformaciones:</strong> Super Saiyajin, SSJ3, Golden Ozaru, Super Saiyajin 4</li>
+   <li><strong>Técnicas:</strong> 10x Kamehameha, Dragon Fist, Super Dragon Fist</li>
+   <li><strong>Crónica:</strong> Un eco de una realidad paralela. En esta dimensión prohibida, el tiempo fluyó diferente. Rejuvenecido por los Dragones Oscuros, alcanzó el poder de Super Saiyajin 4, una transformación primitiva que conecta directamente con el linaje Ozaru. Esta línea temporal es considerada apócrifa por los Guardianes del Tiempo.</li>
+  </ul></li><li><button class="node expanded" data-entity="Gohan" data-universe="DBZ">Son Gohan <span class="universe-badge DBZ">DBZ</span></button><ul class="branch open">
+   <li><strong>Poder Máximo:</strong> Gohan Beast</li>
+   <li><strong>Nivel de Poder:</strong> 950,000,000</li>
+   <li><strong>Transformaciones:</strong> Super Saiyajin, SSJ2, Místico, Beast</li>
+   <li><strong>Técnicas:</strong> Masenko, Father-Son Kamehameha, Special Beam Cannon</li>
+   <li><strong>Crónica:</strong> El hijo del guerrero, bendecido con un potencial que supera al de su padre. Su poder dormido, despertado por la ira, alcanzó alturas místicas. Aunque eligió el camino del erudito, su sangre Saiyajin nunca deja de rugir cuando los inocentes están en peligro.</li>
+  </ul></li><li><button class="node" data-entity="Piccolo" data-universe="ORIGINAL">Piccolo (Ma Junior) <span class="universe-badge ORIGINAL">ORIGINAL</span></button><ul class="branch">
+   <li><strong>Poder Máximo:</strong> Orange Piccolo</li>
+   <li><strong>Nivel de Poder:</strong> 700,000,000</li>
+   <li><strong>Transformaciones:</strong> Fusión con Nail, Fusión con Kami, Potencial Despertado, Orange Piccolo</li>
+   <li><strong>Técnicas:</strong> Special Beam Cannon, Hellzone Grenade, Light Grenade, Regeneration</li>
+   <li><strong>Crónica:</strong> El Namekiano que trascendió su origen como demonio para convertirse en guardián. Reencarnación del Gran Rey Demonio, encontró redención en su discipulado de Gohan. Su sabiduría es tan vasta como su poder, y su fusión con Kami lo convirtió en el Namekiano más poderoso.</li>
+  </ul></li><li><button class="node" data-entity="Trunks" data-universe="DBZ">Trunks Brief (Futuro) <span class="universe-badge DBZ">DBZ</span></button><ul class="branch">
+   <li><strong>Poder Máximo:</strong> Super Saiyajin Rage</li>
+   <li><strong>Nivel de Poder:</strong> 650,000,000</li>
+   <li><strong>Transformaciones:</strong> Super Saiyajin, Super Saiyajin 2, SSJ Rage</li>
+   <li><strong>Técnicas:</strong> Burning Attack, Heat Dome Attack, Shining Sword Attack, Final Hope Slash</li>
+   <li><strong>Crónica:</strong> El viajero del tiempo desesperado. Llegó de un futuro apocalíptico donde los Androides devastaron la Tierra. Su espada corta el tiempo mismo, y su determinación proviene de haber perdido todo. Porta la esperanza de dos líneas temporales sobre sus hombros.</li>
+  </ul></li><li><button class="node" data-entity="Freezer" data-universe="DBZ">Freezer (Lord Freezer) <span class="universe-badge DBZ">DBZ</span></button><ul class="branch">
+   <li><strong>Poder Máximo:</strong> Golden Freezer (Black)</li>
+   <li><strong>Nivel de Poder:</strong> 850,000,000</li>
+   <li><strong>Transformaciones:</strong> Forma 2, Forma 3, Forma Final, Golden, Black Freezer</li>
+   <li><strong>Técnicas:</strong> Death Beam, Supernova, Death Ball, Emperor's Throne</li>
+   <li><strong>Crónica:</strong> El tirano del universo. Su crueldad solo es superada por su poder natural. Emperador de un imperio galáctico, fue el responsable de la extinción de los Saiyajin. Aunque fue derrotado, regresó más fuerte, alcanzando el Golden Freezer. Su maldad es eterna, como su vida.</li>
+  </ul></li><li><button class="node" data-entity="Beerus" data-universe="SUPER">Lord Beerus, Dios de la Destrucción <span class="universe-badge SUPER">SUPER</span></button><ul class="branch">
+   <li><strong>Poder Máximo:</strong> Hakai + Ultra Ego</li>
+   <li><strong>Nivel de Poder:</strong> ∞ (Divino)</li>
+   <li><strong>Transformaciones:</strong> Estado Base (Completo), Poder Divino Máximo</li>
+   <li><strong>Técnicas:</strong> Hakai, Destructor's Sphere, God of Destruction's Wrath</li>
+   <li><strong>Crónica:</strong> La destrucción personificada. Dios del Universo 7, su poder supera la comprensión mortal. Aunque parece caprichoso y dormilón, es el equilibrio necesario para la creación. Su Hakai puede borrar cualquier cosa de la existencia. Incluso los Kaio-shin lo temen.</li>
+  </ul></li><li><button class="node" data-entity="Cell" data-universe="DBZ">Cell (Bio-Androide Perfecto) <span class="universe-badge DBZ">DBZ</span></button><ul class="branch">
+   <li><strong>Poder Máximo:</strong> Super Perfect Cell</li>
+   <li><strong>Nivel de Poder:</strong> 600,000,000</li>
+   <li><strong>Transformaciones:</strong> Imperfecto, Semi-Perfecto, Perfecto, Super Perfecto</li>
+   <li><strong>Técnicas:</strong> Solar Kamehameha, Perfect Barrier, Death Beam, Regeneration</li>
+   <li><strong>Crónica:</strong> La creación definitiva del Dr. Gero. Un ser bio-orgánico que contiene el ADN de los guerreros más poderosos: Goku, Vegeta, Piccolo, Freezer y más. Su perfección fue alcanzada al absorber a los Androides 17 y 18. Su regeneración lo hace casi inmortal.</li>
+  </ul></li></ul></div>
+</div>
+
+<!-- GALLERY SECTION -->
+<div class="section">
+ <div class="section-header">
+  <span class="section-icon">🎬</span>
+  <h3>Galería Multidimensional</h3>
+ </div>
+ <div id="gallery" class="gallery"><div class="gallery-item" style="animation-delay: 0s;"><img src="https://media.giphy.com/media/26FxGPtjnVeS6qiJ2/giphy.gif" alt="Father-Son Kamehameha"><div class="gallery-overlay"><span class="gallery-text">Father-Son Kamehameha</span></div></div><div class="gallery-item" style="animation-delay: 0.08s;"><video src="https://cdn.coverr.co/videos/coverr-lightning-bolt-strike-1080-7337/1080p.mp4" loop="" playsinline=""></video><div class="gallery-overlay"><span class="gallery-text">Beast Awakening</span></div></div><div class="gallery-item" style="animation-delay: 0.16s;"><img src="https://media.giphy.com/media/3oriNZoNvn73MZaFYk/giphy.gif" alt="SSJ2 Power"><div class="gallery-overlay"><span class="gallery-text">SSJ2 Power</span></div></div></div>
+</div>
+
+<!-- CHRONICLE -->
+<div id="chronicle" style="display: block; border-top-color: var(--gold);">
+ <div class="chronicle-content">
+  <div class="chronicle-header">
+   <span class="chronicle-icon">📜</span>
+   <span>CRÓNICAS DEL ESCRIBA ETERNO</span>
+  </div>
+  <div class="chronicle-text" id="chronicle-text">Exportando archivo del multiverso. Este documento contiene conocimiento prohibido de múltiples líneas temporales. Úsalo con sabiduría.</div>
+ </div>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+ <button class="modal-close" onclick="closeModal()">×</button>
+ <div class="modal-content" id="modal-content"></div>
+</div>
+
+<!-- AUDIO -->
+<audio id="glitchSound" loop="">
+ <source src="https://assets.mixkit.co/sfx/preview/mixkit-tv-static-1003.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+// ============================================
+// ENHANCED DATABASE
+// ============================================
+
+const DB={
+ Goku:{
+  universe:"DBZ",
+  fullName:"Son Goku (Kakarotto)",
+  lore:"El guerrero Saiyajin que rompió las cadenas del destino. Nacido en el Planeta Vegeta como un guerrero de clase baja, fue enviado a la Tierra donde su corazón puro y su sed insaciable de superación lo convirtieron en el defensor más poderoso del universo. Su Ki trasciende los límites mortales, tocando el dominio de los dioses.",
+  avatar:"https://i.imgur.com/8DQOssJ.png",
+  power:"Ultra Instinto Dominado",
+  powerLevel:"∞",
+  transformations:["Kaio-Ken","Super Saiyajin","SSJ2","SSJ3","SSJ God","SSJ Blue","Ultra Instinto"],
+  techniques:["Kamehameha","Genkidama","Teletransportación","Dragon Fist"],
+  media:[
+   {type:"video",src:"https://cdn.coverr.co/videos/coverr-energy-burst-1534/1080p.mp4",label:"Transformación Ultra Instinto"},
+   {type:"gif",src:"https://media.giphy.com/media/12KDixncjK6l7G/giphy.gif",label:"Kamehameha x10"},
+   {type:"gif",src:"https://media.giphy.com/media/3oEdv7Xt5JLoDkNdEQ/giphy.gif",label:"Spirit Bomb Definitiva"},
+   {type:"video",src:"https://cdn.coverr.co/videos/coverr-blue-energy-field-9267/1080p.mp4",label:"Aura SSJ Blue"}
+  ]
+ },
+ Vegeta:{
+  universe:"SUPER",
+  fullName:"Vegeta IV, Príncipe de los Saiyajin",
+  lore:"El orgullo hecho carne. Príncipe de una raza extinta, lleva el peso de su linaje como una corona invisible. Su arrogancia esconde una determinación férrea de superar a Kakarotto, no por odio, sino por honor. En las profundidades de su alma guerrera, arde un fuego que nunca se extinguirá.",
+  avatar:"https://i.imgur.com/kJ8TYqW.png",
+  power:"Ultra Ego",
+  powerLevel:"999,999,999",
+  transformations:["Super Saiyajin","SSJ2","Majin Vegeta","SSJ God","SSJ Blue","Ultra Ego"],
+  techniques:["Final Flash","Galick Gun","Big Bang Attack","Final Explosion"],
+  media:[
+   {type:"gif",src:"https://media.giphy.com/media/l0HlG6dGZt2kqk1nG/giphy.gif",label:"Final Flash Devastador"},
+   {type:"gif",src:"https://media.giphy.com/media/3oEjI1erPMTMBFmNHi/giphy.gif",label:"Galick Gun"},
+   {type:"video",src:"https://cdn.coverr.co/videos/coverr-purple-energy-explosion-9266/1080p.mp4",label:"Ultra Ego Awakening"},
+   {type:"gif",src:"https://media.giphy.com/media/nbAGORuTFaNgY/giphy.gif",label:"Big Bang Attack"}
+  ]
+ },
+ GokuGT:{
+  universe:"GT",
+  fullName:"Son Goku (Línea Temporal GT)",
+  lore:"Un eco de una realidad paralela. En esta dimensión prohibida, el tiempo fluyó diferente. Rejuvenecido por los Dragones Oscuros, alcanzó el poder de Super Saiyajin 4, una transformación primitiva que conecta directamente con el linaje Ozaru. Esta línea temporal es considerada apócrifa por los Guardianes del Tiempo.",
+  avatar:"https://i.imgur.com/yN8mP3L.png",
+  power:"Super Saiyajin 4",
+  powerLevel:"800,000,000",
+  transformations:["Super Saiyajin","SSJ3","Golden Ozaru","Super Saiyajin 4"],
+  techniques:["10x Kamehameha","Dragon Fist","Super Dragon Fist"],
+  media:[
+   {type:"gif",src:"https://media.giphy.com/media/3o6ZtpxSZbQRRnwCKQ/giphy.gif",label:"SSJ4 Transformation"},
+   {type:"video",src:"https://cdn.coverr.co/videos/coverr-red-energy-waves-9264/1080p.mp4",label:"Dragon Fist Supreme"},
+   {type:"gif",src:"https://media.giphy.com/media/oBJ3Td8jkvA76/giphy.gif",label:"Golden Ozaru"}
+  ]
+ },
+ Gohan:{
+  universe:"DBZ",
+  fullName:"Son Gohan",
+  lore:"El hijo del guerrero, bendecido con un potencial que supera al de su padre. Su poder dormido, despertado por la ira, alcanzó alturas místicas. Aunque eligió el camino del erudito, su sangre Saiyajin nunca deja de rugir cuando los inocentes están en peligro.",
+  avatar:"https://i.imgur.com/vX9KqLm.png",
+  power:"Gohan Beast",
+  powerLevel:"950,000,000",
+  transformations:["Super Saiyajin","SSJ2","Místico","Beast"],
+  techniques:["Masenko","Father-Son Kamehameha","Special Beam Cannon"],
+  media:[
+   {type:"gif",src:"https://media.giphy.com/media/26FxGPtjnVeS6qiJ2/giphy.gif",label:"Father-Son Kamehameha"},
+   {type:"video",src:"https://cdn.coverr.co/videos/coverr-lightning-bolt-strike-1080-7337/1080p.mp4",label:"Beast Awakening"},
+   {type:"gif",src:"https://media.giphy.com/media/3oriNZoNvn73MZaFYk/giphy.gif",label:"SSJ2 Power"}
+  ]
+ },
+ Piccolo:{
+  universe:"ORIGINAL",
+  fullName:"Piccolo (Ma Junior)",
+  lore:"El Namekiano que trascendió su origen como demonio para convertirse en guardián. Reencarnación del Gran Rey Demonio, encontró redención en su discipulado de Gohan. Su sabiduría es tan vasta como su poder, y su fusión con Kami lo convirtió en el Namekiano más poderoso.",
+  avatar:"https://i.imgur.com/bLk9XpN.png",
+  power:"Orange Piccolo",
+  powerLevel:"700,000,000",
+  transformations:["Fusión con Nail","Fusión con Kami","Potencial Despertado","Orange Piccolo"],
+  techniques:["Special Beam Cannon","Hellzone Grenade","Light Grenade","Regeneration"],
+  media:[
+   {type:"gif",src:"https://media.giphy.com/media/QWw4hc5gTnJhY0BUI3/giphy.gif",label:"Special Beam Cannon"},
+   {type:"video",src:"https://cdn.coverr.co/videos/coverr-green-energy-field-9265/1080p.mp4",label:"Orange Power"},
+   {type:"gif",src:"https://media.giphy.com/media/xUOxf8DXXb0CQzlK8M/giphy.gif",label:"Hellzone Grenade"}
+  ]
+ },
+ Trunks:{
+  universe:"DBZ",
+  fullName:"Trunks Brief (Futuro)",
+  lore:"El viajero del tiempo desesperado. Llegó de un futuro apocalíptico donde los Androides devastaron la Tierra. Su espada corta el tiempo mismo, y su determinación proviene de haber perdido todo. Porta la esperanza de dos líneas temporales sobre sus hombros.",
+  avatar:"https://i.imgur.com/xT9mLpQ.png",
+  power:"Super Saiyajin Rage",
+  powerLevel:"650,000,000",
+  transformations:["Super Saiyajin","Super Saiyajin 2","SSJ Rage"],
+  techniques:["Burning Attack","Heat Dome Attack","Shining Sword Attack","Final Hope Slash"],
+  media:[
+   {type:"gif",src:"https://media.giphy.com/media/xT8qBgvOUl9mj2fe6c/giphy.gif",label:"Burning Attack"},
+   {type:"video",src:"https://cdn.coverr.co/videos/coverr-blue-energy-burst-9263/1080p.mp4",label:"Sword of Hope"},
+   {type:"gif",src:"https://media.giphy.com/media/l0HlQYjbspIJIRnTW/giphy.gif",label:"Final Flash"}
+  ]
+ },
+ Freezer:{
+  universe:"DBZ",
+  fullName:"Freezer (Lord Freezer)",
+  lore:"El tirano del universo. Su crueldad solo es superada por su poder natural. Emperador de un imperio galáctico, fue el responsable de la extinción de los Saiyajin. Aunque fue derrotado, regresó más fuerte, alcanzando el Golden Freezer. Su maldad es eterna, como su vida.",
+  avatar:"https://i.imgur.com/qN7mXpL.png",
+  power:"Golden Freezer (Black)",
+  powerLevel:"850,000,000",
+  transformations:["Forma 2","Forma 3","Forma Final","Golden","Black Freezer"],
+  techniques:["Death Beam","Supernova","Death Ball","Emperor's Throne"],
+  media:[
+   {type:"gif",src:"https://media.giphy.com/media/dxIWYNNVx0n60/giphy.gif",label:"Death Beam Barrage"},
+   {type:"video",src:"https://cdn.coverr.co/videos/coverr-purple-nebula-explosion-9262/1080p.mp4",label:"Supernova Cósmica"},
+   {type:"gif",src:"https://media.giphy.com/media/6nGE3BmUlhs3e/giphy.gif",label:"Golden Transformation"}
+  ]
+ },
+ Beerus:{
+  universe:"SUPER",
+  fullName:"Lord Beerus, Dios de la Destrucción",
+  lore:"La destrucción personificada. Dios del Universo 7, su poder supera la comprensión mortal. Aunque parece caprichoso y dormilón, es el equilibrio necesario para la creación. Su Hakai puede borrar cualquier cosa de la existencia. Incluso los Kaio-shin lo temen.",
+  avatar:"https://i.imgur.com/mK9pLxN.png",
+  power:"Hakai + Ultra Ego",
+  powerLevel:"∞ (Divino)",
+  transformations:["Estado Base (Completo)","Poder Divino Máximo"],
+  techniques:["Hakai","Destructor's Sphere","God of Destruction's Wrath"],
+  media:[
+   {type:"gif",src:"https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExZGt6cWR3Nm1vdnFwYzNnbDFtNXRoYnRtdzV5cWN5enl6N3RnazN5ZiZlcD12MV9naWZzX3NlYXJjaCZjdD1n/l0HlHFRbmaZtBRhXG/giphy.gif",label:"Hakai Total"},
+   {type:"video",src:"https://cdn.coverr.co/videos/coverr-cosmic-purple-energy-9261/1080p.mp4",label:"Furia Destructiva"},
+   {type:"gif",src:"https://media.giphy.com/media/xT0xeJpnrWC4XWblEk/giphy.gif",label:"Energy Ball"}
+  ]
+ },
+ Cell:{
+  universe:"DBZ",
+  fullName:"Cell (Bio-Androide Perfecto)",
+  lore:"La creación definitiva del Dr. Gero. Un ser bio-orgánico que contiene el ADN de los guerreros más poderosos: Goku, Vegeta, Piccolo, Freezer y más. Su perfección fue alcanzada al absorber a los Androides 17 y 18. Su regeneración lo hace casi inmortal.",
+  avatar:"https://i.imgur.com/vN8pLxQ.png",
+  power:"Super Perfect Cell",
+  powerLevel:"600,000,000",
+  transformations:["Imperfecto","Semi-Perfecto","Perfecto","Super Perfecto"],
+  techniques:["Solar Kamehameha","Perfect Barrier","Death Beam","Regeneration"],
+  media:[
+   {type:"gif",src:"https://media.giphy.com/media/njYrp176NQsHS/giphy.gif",label:"Solar Kamehameha"},
+   {type:"video",src:"https://cdn.coverr.co/videos/coverr-green-toxic-energy-9260/1080p.mp4",label:"Perfect Form Energy"},
+   {type:"gif",src:"https://media.giphy.com/media/12E7OmjOir3B8A/giphy.gif",label:"Regeneration"}
+  ]
+ }
+};
+
+// ============================================
+// STATE
+// ============================================
+
+let lastUniverse=null;
+let searchTimeout=null;
+const chronicle=document.getElementById("chronicle");
+const chronicleText=document.getElementById("chronicle-text");
+const glitchSound=document.getElementById("glitchSound");
+const modal=document.getElementById("modal");
+const modalContent=document.getElementById("modal-content");
+
+// ============================================
+// NARRATOR SYSTEM
+// ============================================
+
+const NARRATOR={
+ welcome:[
+  "Saludos, viajero dimensional. Soy el Escriba Eterno, guardián de las crónicas que trascienden el tiempo y el espacio. Has llegado al nexo donde todas las realidades convergen...",
+  "Las puertas del multiverso se abren ante ti. Aquí, las leyendas respiran, las batallas resuenan eternamente, y el poder fluye como ríos de Ki a través de dimensiones infinitas...",
+  "Bienvenido al Archivo Vivo. Cada personaje que ves, cada transformación documentada, cada técnica registrada... todas son parte del tejido cósmico que une las realidades de Dragon Ball..."
+ ],
+ corruption:[
+  "⚠️ ALERTA CRÍTICA: Interferencia temporal detectada. Las realidades están colisionando. El tejido del multiverso se fractura cuando los universos se mezclan sin permiso de los Guardianes del Tiempo...",
+  "❌ ERROR CRONOLÓGICO SEVERO: Has cruzado la barrera entre líneas temporales incompatibles. Los Kaio-shin del Tiempo han registrado esta violación. La corrupción se propaga...",
+  "🔥 ANOMALÍA DIMENSIONAL: El espacio-tiempo se distorsiona. Detectadas ondas de choque cronológicas. Probabilidad de colapso multiversal: ASCENDENTE. Recalibrando matriz temporal...",
+  "⚡ VIOLACIÓN DE PROTOCOLO TEMPORAL: Estás alterando el flujo natural de la historia. Las consecuencias son impredecibles. El archivo se corrompe. ¡ADVERTENCIA FINAL!"
+ ],
+ entityIntro:{
+  Goku:"Contempla al Saiyajin de la Tierra. Kakarotto, el guerrero de clase baja que desafió su destino y alcanzó el dominio de los dioses. Su evolución no tiene límites conocidos, su bondad no tiene precedentes entre su raza. Es la prueba viviente de que el corazón supera al linaje.",
+  Vegeta:"El último príncipe legítimo de los Saiyajin. Vegeta porta un orgullo que podría destruir planetas, pero también esconde una nobleza que lo redime. Su búsqueda de superar a Kakarotto lo ha llevado más allá de sus límites una y otra vez. El Ultra Ego es su respuesta al Ultra Instinto: destruir en lugar de esquivar.",
+  GokuGT:"⚠️ ACCESO A LÍNEA TEMPORAL RESTRINGIDA. Esta entidad proviene de una rama cronológica divergente, considerada no canónica por el Consejo Temporal. El Super Saiyajin 4 es una mutación única de esta realidad. Procede con extrema precaución.",
+  Gohan:"El hijo que superó al padre... brevemente. Gohan posee un potencial que aterra incluso a los dioses. Su forma Mística fue solo el comienzo. El Gohan Beast representa la fusión perfecta entre su herencia Saiyajin y su humanidad protectora.",
+  Piccolo:"De demonio a maestro, de villano a héroe. La transformación de Piccolo trasciende lo físico. El Orange Piccolo prueba que los Namekianos guardan secretos ancestrales aún por descubrir. Su sabiduría es invaluable, su poder, subestimado.",
+  Trunks:"El guerrero del futuro apocalíptico. Trunks ha visto cosas que romperían a la mayoría: la muerte de todos sus seres queridos, ciudades en ruinas, un mundo sin esperanza. Su espada no solo corta enemigos, corta destinos. El SSJ Rage es ira pura canalizada en poder.",
+  Freezer:"El emperador del mal. Freezer es la encarnación de la tiranía galáctica. Nacido con poder suficiente para destruir planetas, nunca tuvo que entrenar... hasta que Goku lo humilló. Su Golden Form fue solo su primera venganza. El Black Freezer es su respuesta definitiva.",
+  Beerus:"Ante ti está un Dios de la Destrucción. No cometas el error de confundir su amor por la comida y el sueño con debilidad. Beerus puede erradicar galaxias con un pensamiento. Su Hakai no destruye el cuerpo: borra la existencia misma.",
+  Cell:"La perfección artificial. Cell es un mosaico genético de los guerreros más poderosos del universo. Su creador, el Dr. Gero, superó sus propias expectativas. Cell no solo combina sus técnicas: las perfecciona. Su regeneración lo hace casi divino."
+ },
+ transitions:[
+  "Las páginas del archivo se voltean solas. Una nueva leyenda emerge de las sombras cronológicas...",
+  "El tiempo fluye, y con él, las historias se entrelazan como hilos de Ki dorado...",
+  "Un eco resuena desde otra dimensión. Presta atención, viajero...",
+  "El multiverso susurra. Otra pieza del rompecabezas cósmico se revela...",
+  "Cambio de perspectiva detectado. Recalibrando coordenadas espacio-temporales..."
+ ]
+};
+
+function speak(text,isCorruption=false){
+ chronicleText.textContent=text;
+ chronicle.style.display="block";
+ 
+ if(isCorruption){
+  chronicle.style.borderTopColor="var(--red)";
+ }else{
+  chronicle.style.borderTopColor="var(--gold)";
+ }
+ 
+ setTimeout(()=>{
+  chronicle.style.display="none";
+ },isCorruption?6000:7000);
+}
+
+function narratorRespond(entity){
+ const intro=NARRATOR.entityIntro[entity]||"Una entidad desconocida se manifiesta ante ti. El archivo no tiene registros completos...";
+ const transition=NARRATOR.transitions[Math.floor(Math.random()*NARRATOR.transitions.length)];
+ speak(`${transition} ${intro}`);
+}
+
+// ============================================
+// CORRUPTION
+// ============================================
+
+function corrupt(){
+ const msg=NARRATOR.corruption[Math.floor(Math.random()*NARRATOR.corruption.length)];
+ speak(msg,true);
+ 
+ document.body.classList.add("corrupt");
+ glitchSound.currentTime=0;
+ glitchSound.play();
+ 
+ setTimeout(()=>{
+  document.body.classList.remove("corrupt");
+  glitchSound.pause();
+  speak("Estabilización temporal completada. El archivo ha sido restaurado. Advertencia: múltiples violaciones pueden causar colapso permanente.");
+ },3500);
+}
+
+// ============================================
+// ACTIVATION
+// ============================================
+
+function activate(key,entity){
+ if(lastUniverse && lastUniverse!==entity.universe){
+  corrupt();
+ }
+ lastUniverse=entity.universe;
+ 
+ narratorRespond(key);
+ loadGallery(entity);
+ 
+ setTimeout(()=>{
+  document.getElementById("gallery").scrollIntoView({behavior:"smooth",block:"start"});
+ },600);
+}
+
+// ============================================
+// BUILD FUNCTIONS
+// ============================================
+
+function buildSagas(){
+ const container=document.getElementById("sagas");
+ container.innerHTML="";
+ 
+ Object.entries(DB).forEach(([key,entity])=>{
+  entity.media.forEach((m,idx)=>{
+   const card=document.createElement("div");
+   card.className="mediaCard";
+   card.style.animationDelay=`${idx*0.1}s`;
+   card.onclick=()=>activate(key,entity);
+   
+   if(m.type==="video"){
+    const v=document.createElement("video");
+    v.src=m.src;
+    v.muted=true;
+    v.loop=true;
+    v.playsInline=true;
+    card.appendChild(v);
+   }else{
+    const img=document.createElement("img");
+    img.src=m.src;
+    img.alt=m.label;
+    card.appendChild(img);
+   }
+   
+   const label=document.createElement("div");
+   label.className="mediaLabel";
+   label.innerHTML=`${m.label}<span class="universe-badge ${entity.universe}">${entity.universe}</span>`;
+   card.appendChild(label);
+   
+   container.appendChild(card);
+  });
+ });
+}
+
+function buildCharacters(){
+ const container=document.getElementById("characters");
+ container.innerHTML="";
+ 
+ Object.entries(DB).forEach(([key,entity],idx)=>{
+  const wrapper=document.createElement("div");
+  wrapper.className="char-wrapper";
+  wrapper.style.animationDelay=`${idx*0.1}s`;
+  
+  const char=document.createElement("img");
+  char.className="char";
+  char.src=entity.avatar;
+  char.alt=entity.fullName;
+  char.onclick=()=>activate(key,entity);
+  
+  const name=document.createElement("div");
+  name.className="char-name";
+  name.textContent=key;
+  
+  wrapper.appendChild(char);
+  wrapper.appendChild(name);
+  container.appendChild(wrapper);
+ });
+}
+
+function buildTree(){
+ const container=document.getElementById("tree");
+ const root=document.createElement("ul");
+ 
+ Object.entries(DB).forEach(([key,entity])=>{
+  const li=document.createElement("li");
+  
+  const btn=document.createElement("button");
+  btn.className="node";
+  btn.setAttribute("data-entity",key);
+  btn.setAttribute("data-universe",entity.universe);
+  btn.innerHTML=`${entity.fullName} <span class="universe-badge ${entity.universe}">${entity.universe}</span>`;
+  btn.onclick=function(e){
+   e.stopPropagation();
+   const branch=this.nextElementSibling;
+   branch.classList.toggle("open");
+   this.classList.toggle("expanded");
+   activate(key,entity);
+  };
+  li.appendChild(btn);
+  
+  const branch=document.createElement("ul");
+  branch.className="branch";
+  branch.innerHTML=`
+   <li><strong>Poder Máximo:</strong> ${entity.power}</li>
+   <li><strong>Nivel de Poder:</strong> ${entity.powerLevel}</li>
+   <li><strong>Transformaciones:</strong> ${entity.transformations.join(", ")}</li>
+   <li><strong>Técnicas:</strong> ${entity.techniques.join(", ")}</li>
+   <li><strong>Crónica:</strong> ${entity.lore}</li>
+  `;
+  li.appendChild(branch);
+  
+  root.appendChild(li);
+ });
+ 
+ container.appendChild(root);
+}
+
+function loadGallery(entity){
+ const gallery=document.getElementById("gallery");
+ gallery.innerHTML="";
+ 
+ entity.media.forEach((m,idx)=>{
+  const item=document.createElement("div");
+  item.className="gallery-item";
+  item.style.animationDelay=`${idx*0.08}s`;
+  
+  if(m.type==="video"){
+   const v=document.createElement("video");
+   v.src=m.src;
+   v.muted=true;
+   v.loop=true;
+   v.playsInline=true;
+   v.onclick=()=>openModal(v.cloneNode(true));
+   item.appendChild(v);
+  }else{
+   const img=document.createElement("img");
+   img.src=m.src;
+   img.alt=m.label;
+   img.onclick=()=>openModal(img.cloneNode(true));
+   item.appendChild(img);
+  }
+  
+  const overlay=document.createElement("div");
+  overlay.className="gallery-overlay";
+  overlay.innerHTML=`<span class="gallery-text">${m.label}</span>`;
+  item.appendChild(overlay);
+  
+  gallery.appendChild(item);
+ });
+ 
+ setTimeout(()=>{
+  gallery.querySelectorAll("video").forEach(v=>videoObserver.observe(v));
+ },100);
+}
+
+// ============================================
+// MODAL
+// ============================================
+
+function openModal(content){
+ modalContent.innerHTML="";
+ modalContent.appendChild(content);
+ modal.style.display="flex";
+ if(content.tagName==="VIDEO"){
+  content.controls=true;
+  content.play();
+ }
+}
+
+function closeModal(){
+ modal.style.display="none";
+ modalContent.innerHTML="";
+}
+
+modal.onclick=(e)=>{
+ if(e.target===modal) closeModal();
+};
+
+// ============================================
+// VIDEO OBSERVER
+// ============================================
+
+const videoObserver=new IntersectionObserver(entries=>{
+ entries.forEach(ent=>{
+  if(ent.target.tagName==="VIDEO"){
+   ent.isIntersecting?ent.target.play().catch(()=>{}):ent.target.pause();
+  }
+ });
+},{threshold:0.5});
+
+// ============================================
+// SEARCH
+// ============================================
+
+function performSearch(){
+ const term=document.getElementById("q").value.toLowerCase().trim();
+ const universe=document.getElementById("filter").value;
+ 
+ const nodes=document.querySelectorAll(".node");
+ let matchCount=0;
+ 
+ nodes.forEach(node=>{
+  const text=node.textContent.toLowerCase();
+  const entityKey=node.getAttribute("data-entity");
+  const nodeUniverse=node.getAttribute("data-universe");
+  const entity=DB[entityKey];
+  
+  const matchesTerm=!term || 
+   text.includes(term) ||
+   (entity && (
+    entity.lore.toLowerCase().includes(term) ||
+    entity.transformations.some(t=>t.toLowerCase().includes(term)) ||
+    entity.techniques.some(t=>t.toLowerCase().includes(term))
+   ));
+  
+  const matchesUniverse=universe==="all" || nodeUniverse===universe;
+  const matches=matchesTerm && matchesUniverse;
+  
+  node.classList.toggle("match",matches && term.length>0);
+  node.parentElement.classList.toggle("hidden",!matches);
+  
+  if(matches && term.length>0) matchCount++;
+ });
+ 
+ // Filter sagas
+ document.querySelectorAll(".mediaCard").forEach(card=>{
+  const label=card.querySelector(".mediaLabel");
+  if(label){
+   const text=label.textContent.toLowerCase();
+   const matchesUniverse=universe==="all" || text.includes(universe.toLowerCase());
+   card.classList.toggle("hidden",!matchesUniverse);
+  }
+ });
+ 
+ if(term.length>2){
+  if(matchCount>0){
+   speak(`Búsqueda completada. ${matchCount} registro${matchCount>1?'s':''} encontrado${matchCount>1?'s':''} en las crónicas multiversales.`);
+  }else{
+   speak("No se encontraron registros. El archivo es vasto pero no infinito. Intenta con otros términos.");
+  }
+ }
+}
+
+document.getElementById("q").oninput=()=>{
+ clearTimeout(searchTimeout);
+ searchTimeout=setTimeout(performSearch,300);
+};
+
+document.getElementById("filter").onchange=performSearch;
+
+// ============================================
+// PARTICLES
+// ============================================
+
+function createParticles(){
+ const container=document.getElementById("particles");
+ for(let i=0;i<20;i++){
+  const particle=document.createElement("div");
+  particle.className="particle";
+  particle.style.width=particle.style.height=`${Math.random()*4+2}px`;
+  particle.style.left=`${Math.random()*100}%`;
+  particle.style.top=`${Math.random()*100}%`;
+  particle.style.animationDelay=`${Math.random()*15}s`;
+  particle.style.animationDuration=`${Math.random()*10+10}s`;
+  container.appendChild(particle);
+ }
+}
+
+// ============================================
+// PARALLAX
+// ============================================
+
+let lastScrollY=0;
+function parallax(){
+ const scrollY=window.scrollY;
+ const title=document.querySelector(".title");
+ if(title){
+  const speed=parseFloat(title.dataset.parallax||0.5);
+  title.style.transform=`translateY(${scrollY*speed}px)`;
+ }
+ lastScrollY=scrollY;
+}
+
+window.addEventListener("scroll",()=>{
+ requestAnimationFrame(parallax);
+});
+
+// ============================================
+// DOUBLE TAP/CLICK
+// ============================================
+
+let lastTap=0;
+let clickCount=0;
+let clickTimer=null;
+
+document.body.addEventListener("touchend",()=>{
+ const now=Date.now();
+ if(now-lastTap<400) corrupt();
+ lastTap=now;
+});
+
+document.body.addEventListener("click",(e)=>{
+ if(e.target.closest("button,input,select,.mediaCard,.char,.node")) return;
+ clickCount++;
+ if(clickCount===1){
+  clickTimer=setTimeout(()=>clickCount=0,400);
+ }else if(clickCount===2){
+  clearTimeout(clickTimer);
+  clickCount=0;
+  corrupt();
+ }
+});
+
+// ============================================
+// EXPORT
+// ============================================
+
+function exportArchive(){
+ speak("Exportando archivo del multiverso. Este documento contiene conocimiento prohibido de múltiples líneas temporales. Úsalo con sabiduría.");
+ 
+ const blob=new Blob([document.documentElement.outerHTML],{type:"text/html"});
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download=`dragon_ball_multiverso_ultra_${Date.now()}.html`;
+ a.click();
+ URL.revokeObjectURL(url);
+ 
+ setTimeout(()=>{
+  speak("Exportación completada. El archivo ahora existe en tu dimensión física. Guárdalo bien.");
+ },2000);
+}
+
+// ============================================
+// INIT
+// ============================================
+
+document.addEventListener("DOMContentLoaded",()=>{
+ createParticles();
+ buildSagas();
+ buildCharacters();
+ buildTree();
+ 
+ setTimeout(()=>{
+  const welcomeMsg=NARRATOR.welcome[Math.floor(Math.random()*NARRATOR.welcome.length)];
+  speak(welcomeMsg);
+ },1200);
+ 
+ setTimeout(()=>{
+  document.querySelectorAll("video").forEach(v=>videoObserver.observe(v));
+ },1500);
+});
+
+// ============================================
+// EASTER EGGS
+// ============================================
+
+console.log("%c🐉 DRAGON BALL MULTIVERSO ULTRA","color:#ffd166;font-size:28px;font-weight:bold;text-shadow:3px 3px 0 #ff2d2d");
+console.log("%cArchivo Vivo Expandido v3.0 - Ultra Edition","color:#7cf6ff;font-size:16px");
+console.log("%cDesarrollado con CSS Grid, Flexbox, Intersection Observer, y puro JavaScript","color:#eaeaff;font-size:12px");
+console.log("%c⚠️ ADVERTENCIA: Mezclar universos causa corrupción temporal severa","color:#ff2d2d;font-size:13px;font-weight:bold");
+console.log("%c💡 TIP: Doble click en cualquier parte para activar corrupción manual","color:#4ade80;font-size:12px");
+</script>
+
+
+</body></html>

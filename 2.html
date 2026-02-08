@@ -1,0 +1,882 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>📜 Omni Archivo del Multiverso</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+/* =========================
+   VARIABLES GLOBALES
+========================= */
+:root{
+ --bg:#05050a;
+ --panel:#0d0d18;
+ --panel2:#121226;
+ --text:#e6e6f0;
+ --glow:#7cc9ff;
+ --gold:#d4af37;
+ --danger:#ff3b3b;
+}
+
+/* =========================
+   RESET
+========================= */
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+
+/* =========================
+   BODY
+========================= */
+body{
+ background:radial-gradient(circle at top,#0a0a18,#000);
+ color:var(--text);
+ font-family:system-ui,Segoe UI,Roboto,Arial;
+ min-height:100vh;
+ overflow-x:hidden;
+}
+
+/* =========================
+   HEADER
+========================= */
+header{
+ position:sticky;
+ top:0;
+ z-index:10;
+ background:rgba(0,0,0,.75);
+ backdrop-filter:blur(10px);
+ border-bottom:1px solid #1b1b2a;
+}
+header h1{
+ text-align:center;
+ padding:14px;
+ letter-spacing:2px;
+ font-weight:600;
+}
+
+/* =========================
+   HERO VIDEO
+========================= */
+#hero{
+ position:relative;
+ height:42vh;
+ background:#000;
+ overflow:hidden;
+}
+#hero video{
+ width:100%;
+ height:100%;
+ object-fit:cover;
+}
+#hero::after{
+ content:"";
+ position:absolute;
+ inset:0;
+ background:linear-gradient(to bottom,transparent 60%,#000);
+}
+
+/* =========================
+   CONTROLS
+========================= */
+#controls{
+ display:flex;
+ flex-wrap:wrap;
+ gap:10px;
+ justify-content:center;
+ padding:14px;
+ background:var(--panel);
+ border-bottom:1px solid #1b1b2a;
+}
+button,input{
+ background:var(--panel2);
+ border:1px solid #24244a;
+ color:var(--text);
+ padding:10px 14px;
+ border-radius:8px;
+ font-size:14px;
+}
+button:hover{
+ border-color:var(--glow);
+ box-shadow:0 0 8px #7cc9ff33;
+ cursor:pointer;
+}
+input{
+ min-width:180px;
+}
+
+/* =========================
+   CRONISTA
+========================= */
+#cronista{
+ margin:14px;
+ padding:16px;
+ background:#0b0b18;
+ border-left:4px solid var(--glow);
+ font-style:italic;
+ line-height:1.4;
+ box-shadow:0 0 18px #000;
+}
+
+/* =========================
+   SECTIONS
+========================= */
+section{
+ margin:14px;
+ padding:16px;
+ background:var(--panel);
+ border-radius:12px;
+ box-shadow:0 0 25px #000;
+}
+section h2{
+ margin-bottom:12px;
+ letter-spacing:1px;
+}
+
+/* =========================
+   RELIQUIAS
+========================= */
+#relics{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+ gap:12px;
+}
+.relic{
+ background:#0b0b16;
+ border:1px solid #222;
+ border-radius:10px;
+ padding:12px;
+ opacity:.35;
+ transition:.3s;
+}
+.relic.unlocked{
+ opacity:1;
+ border-color:var(--gold);
+ box-shadow:0 0 14px #d4af3740;
+}
+.relic h4{
+ margin-bottom:6px;
+ color:var(--gold);
+}
+.relic p{
+ font-size:13px;
+ opacity:.85;
+}
+
+/* =========================
+   CORRUPCIÓN VISUAL
+========================= */
+.corrupt{
+ animation:glitch .15s infinite;
+}
+@keyframes glitch{
+ 0%{transform:translate(0)}
+ 25%{transform:translate(1px,-1px)}
+ 50%{transform:translate(-1px,1px)}
+ 75%{transform:translate(2px,0)}
+}
+
+/* =========================
+   FOOTER
+========================= */
+footer{
+ text-align:center;
+ padding:20px;
+ opacity:.45;
+ font-size:13px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>📜 OMNI ARCHIVO DEL MULTIVERSO</h1>
+</header>
+
+<!-- =========================
+     HERO VIDEO
+========================= -->
+<div id="hero">
+<video id="heroVideo" autoplay muted loop playsinline>
+ <source src="" type="video/mp4">
+</video>
+</div>
+
+<!-- =========================
+     CONTROLES
+========================= -->
+<div id="controls">
+<button onclick="changeUniverse('DB')">DB</button>
+<button onclick="changeUniverse('DBZ')">DBZ</button>
+<button onclick="changeUniverse('DBS')">DBS</button>
+<button onclick="changeUniverse('GT')">GT</button>
+<button onclick="changeUniverse('ALL')">ALL</button>
+<input placeholder="Buscar registro…" oninput="handleSearch(this.value)">
+<button onclick="exportFile()">Exportar Archivo</button>
+</div>
+
+<!-- =========================
+     CRONISTA
+========================= -->
+<div id="cronista">
+El archivo yace en silencio. Ningún universo ha sido perturbado.
+</div>
+
+<!-- =========================
+     RELIQUIAS
+========================= -->
+<section>
+<h2>Reliquias del Archivo</h2>
+<div id="relics"></div>
+</section>
+
+<footer>
+Archivo sellado fuera del tiempo · Omni Archive
+</footer>
+
+<script>
+/* ======================================================
+   ESTADO GLOBAL PERSISTENTE
+====================================================== */
+const STATE = JSON.parse(localStorage.getItem("STATE")) || {
+ current:"ALL",
+ history:[],
+ corruption:0
+};
+
+/* ======================================================
+   VIDEOS MP4 REALES
+====================================================== */
+const VIDEOS={
+ DB:"https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+ DBZ:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+ DBS:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+ GT:"https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
+ ALL:"https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+};
+
+/* ======================================================
+   RELIQUIAS / LOGROS
+====================================================== */
+const RELICS={
+ explorador:{
+  name:"Ojo del Cronista",
+  desc:"Has explorado los registros del archivo."
+ },
+ viajero:{
+  name:"Ancla Temporal",
+  desc:"Has viajado entre universos."
+ },
+ corruptor:{
+  name:"Fragmento Prohibido",
+  desc:"Has cruzado líneas temporales."
+ },
+ archivista:{
+  name:"Sello del Archivo",
+  desc:"Has exportado el archivo completo."
+ }
+};
+
+let unlocked = JSON.parse(localStorage.getItem("RELICS")) || {};
+
+/* ======================================================
+   INICIALIZACIÓN
+====================================================== */
+renderRelics();
+setHeroVideo(VIDEOS[STATE.current]);
+
+/* ======================================================
+   VIDEO SEGURO
+====================================================== */
+function setHeroVideo(src){
+ const v=document.getElementById("heroVideo");
+ v.pause();
+ v.innerHTML=`<source src="${src}" type="video/mp4">`;
+ v.load();
+ v.play().catch(()=>{});
+}
+
+/* ======================================================
+   REGLA REAL DE CORRUPCIÓN
+====================================================== */
+function shouldCorrupt(next){
+ return STATE.history.length>0 &&
+        next!==STATE.current &&
+        STATE.current!=="ALL" &&
+        next!=="ALL";
+}
+
+/* ======================================================
+   CAMBIO DE UNIVERSO
+====================================================== */
+function changeUniverse(next){
+ if(shouldCorrupt(next)){
+  STATE.corruption++;
+  unlock("corruptor");
+  document.body.classList.add("corrupt");
+  setTimeout(()=>document.body.classList.remove("corrupt"),600);
+  speak("Las realidades se superponen. El archivo se resiente.");
+ }
+
+ if(!STATE.history.includes(next) && next!=="ALL"){
+  STATE.history.push(next);
+ }
+
+ STATE.current=next;
+ saveState();
+ setHeroVideo(VIDEOS[next]);
+ unlock("viajero");
+ speak("El cronista observa el universo "+next+".");
+}
+
+/* ======================================================
+   BUSCADOR
+====================================================== */
+function handleSearch(v){
+ if(v.length>=3){
+  unlock("explorador");
+ }
+}
+
+/* ======================================================
+   LOGROS
+====================================================== */
+function unlock(k){
+ if(unlocked[k]) return;
+ unlocked[k]=true;
+ localStorage.setItem("RELICS",JSON.stringify(unlocked));
+ renderRelics();
+ speak("Reliquia recuperada: "+RELICS[k].name);
+}
+
+/* ======================================================
+   RENDER RELIQUIAS
+====================================================== */
+function renderRelics(){
+ const c=document.getElementById("relics");
+ c.innerHTML="";
+ for(const k in RELICS){
+  const r=document.createElement("div");
+  r.className="relic"+(unlocked[k]?" unlocked":"");
+  r.innerHTML=
+   "<h4>"+RELICS[k].name+"</h4>"+
+   "<p>"+RELICS[k].desc+"</p>";
+  c.appendChild(r);
+ }
+}
+
+/* ======================================================
+   CRONISTA
+====================================================== */
+function speak(t){
+ document.getElementById("cronista").textContent=t;
+}
+
+/* ======================================================
+   EXPORTAR ARCHIVO
+====================================================== */
+function exportFile(){
+ unlock("archivista");
+ const blob=new Blob(
+  [document.documentElement.outerHTML],
+  {type:"text/html"}
+ );
+ const a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="OMNI_ARCHIVO_EXPORTADO.html";
+ a.click();
+ speak("El archivo ha sido sellado y duplicado.");
+}
+
+/* ======================================================
+   GUARDAR ESTADO
+====================================================== */
+function saveState(){
+ localStorage.setItem("STATE",JSON.stringify(STATE));
+}
+</script>
+
+<!-- =========================
+     RELIQUIAS / LOGROS
+========================= -->
+<section>
+  <h2>Reliquias del Archivo</h2>
+  <div id="relics"></div>
+</section>
+
+<!-- =========================
+     CONTROLES DE EXPORTACIÓN
+========================= -->
+<div id="controls">
+  <button onclick="changeUniverse('DB')">DB</button>
+  <button onclick="changeUniverse('DBZ')">DBZ</button>
+  <button onclick="changeUniverse('DBS')">DBS</button>
+  <button onclick="changeUniverse('GT')">GT</button>
+  <button onclick="changeUniverse('ALL')">ALL</button>
+  <input placeholder="Buscar registro..." oninput="handleSearch(this.value)">
+  <button onclick="exportFile()">Exportar Archivo</button>
+</div>
+
+<!-- =========================
+     CRONISTA (Narrativa Reactiva)
+========================= -->
+<div id="cronista">
+  El archivo yace en silencio. Ningún universo ha sido perturbado.
+</div>
+
+<!-- =========================
+     FOOTER (Sello del Archivo)
+========================= -->
+<footer>
+  Archivo sellado fuera del tiempo · Omni Archive
+</footer>
+
+<script>
+/* ======================================================
+   ESTADO GLOBAL PERSISTENTE
+====================================================== */
+const STATE = JSON.parse(localStorage.getItem("STATE")) || {
+  current: "ALL",
+  history: [],
+  corruption: 0
+};
+
+/* ======================================================
+   VIDEOS MP4 REALES
+====================================================== */
+const VIDEOS = {
+  DB: "https://interactive-examples.mdn.mozilla.net/media/cc0-videos/flower.mp4",
+  DBZ: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerJoyrides.mp4",
+  DBS: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerEscapes.mp4",
+  GT: "https://storage.googleapis.com/gtv-videos-bucket/sample/ForBiggerMeltdowns.mp4",
+  ALL: "https://storage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4"
+};
+
+/* ======================================================
+   RELIQUIAS / LOGROS
+====================================================== */
+const RELICS = {
+  explorador: {
+    name: "Ojo del Cronista",
+    desc: "Has explorado los registros del archivo."
+  },
+  viajero: {
+    name: "Ancla Temporal",
+    desc: "Has viajado entre universos."
+  },
+  corruptor: {
+    name: "Fragmento Prohibido",
+    desc: "Has cruzado líneas temporales."
+  },
+  archivista: {
+    name: "Sello del Archivo",
+    desc: "Has exportado el archivo completo."
+  }
+};
+
+let unlocked = JSON.parse(localStorage.getItem("RELICS")) || {};
+
+/* ======================================================
+   INICIALIZACIÓN
+====================================================== */
+renderRelics();
+setHeroVideo(VIDEOS[STATE.current]);
+
+/* ======================================================
+   VIDEO SEGURO
+====================================================== */
+function setHeroVideo(src) {
+  const v = document.getElementById("heroVideo");
+  v.pause();
+  v.innerHTML = `<source src="${src}" type="video/mp4">`;
+  v.load();
+  v.play().catch(() => {});
+}
+
+/* ======================================================
+   REGLA REAL DE CORRUPCIÓN
+====================================================== */
+function shouldCorrupt(next) {
+  return STATE.history.length > 0 &&
+    next !== STATE.current &&
+    STATE.current !== "ALL" &&
+    next !== "ALL";
+}
+
+/* ======================================================
+   CAMBIO DE UNIVERSO
+====================================================== */
+function changeUniverse(next) {
+  if (shouldCorrupt(next)) {
+    STATE.corruption++;
+    unlock("corruptor");
+    document.body.classList.add("corrupt");
+    setTimeout(() => document.body.classList.remove("corrupt"), 600);
+    speak("Las realidades se superponen. El archivo se resiente.");
+  }
+
+  if (!STATE.history.includes(next) && next !== "ALL") {
+    STATE.history.push(next);
+  }
+
+  STATE.current = next;
+  saveState();
+  setHeroVideo(VIDEOS[next]);
+  unlock("viajero");
+  speak("El cronista observa el universo " + next + ".");
+}
+
+/* ======================================================
+   BUSCADOR
+====================================================== */
+function handleSearch(v) {
+  if (v.length >= 3) {
+    unlock("explorador");
+  }
+}
+
+/* ======================================================
+   LOGROS
+====================================================== */
+function unlock(k) {
+  if (unlocked[k]) return;
+  unlocked[k] = true;
+  localStorage.setItem("RELICS", JSON.stringify(unlocked));
+  renderRelics();
+  speak("Reliquia recuperada: " + RELICS[k].name);
+}j
+
+/* ======================================================
+   RENDER RELIQUIAS
+====================================================== */
+function renderRelics() {
+  const c = document.getElementById("relics");
+  c.innerHTML = "";
+  for (const k in RELICS) {
+    const r = document.createElement("div");
+    r.className = "relic" + (unlocked[k] ? " unlocked" : "");
+    r.innerHTML =
+      "<h4>" + RELICS[k].name + "</h4>" +
+      "<p>" + RELICS[k].desc + "</p>";
+    c.appendChild(r);
+  }
+}
+
+/* ======================================================
+   CRONISTA
+====================================================== */
+function speak(t) {
+  document.getElementById("cronista").textContent = t;
+}
+
+/* ======================================================
+   EXPORTAR ARCHIVO
+====================================================== */
+function exportFile() {
+  unlock("archivista");
+  const blob = new Blob(
+    [document.documentElement.outerHTML],
+    { type: "text/html" }
+  );
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "OMNI_ARCHIVO_EXPORTADO.html";
+  a.click();
+  speak("El archivo ha sido sellado y duplicado.");
+}
+
+/* ======================================================
+   GUARDAR ESTADO
+====================================================== */
+function saveState() {
+  localStorage.setItem("STATE", JSON.stringify(STATE));
+}
+
+=== ESTILO GENERAL === */
+:root {
+    --bg-dark: #1d1f20; /* Fondo oscuro */
+    --bg-light: #f4f4f4; /* Fondo claro */
+    --accent-color: #f4d03f; /* Amarillo dorado */
+    --highlight-color: #e74c3c; /* Rojo fuego */
+    --border-color: #d35400; /* Naranja oscuro */
+    --text-color: #f0f0f0; /* Blanco suave */
+    --font-family-main: 'Press Start 2P', cursive; /* Tipografía retro pixelada */
+    --font-family-sub: 'Fira Sans', sans-serif; /* Fuente secundaria moderna */
+}
+
+/* === FUENTES === */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Fira+Sans:wght@400;600&display=swap');
+
+/* === BODY === */
+body {
+    background: var(--bg-dark);
+    color: var(--text-color);
+    font-family: var(--font-family-sub);
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+    line-height: 1.5;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-family-main);
+    color: var(--accent-color);
+    text-transform: uppercase;
+    text-shadow: 2px 2px 5px var(--highlight-color);
+}
+
+/* === HEADER (HERO SECTION) === */
+.hero {
+    height: 80vh;
+    background: url('https://example.com/dragonball-hero-bg.jpg') no-repeat center center fixed;
+    background-size: cover;
+    position: relative;
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    color: var(--text-color);
+    padding: 0 5%;
+}
+
+.hero-title {
+    font-size: clamp(3rem, 8vw, 6rem);
+    text-align: center;
+    background: linear-gradient(to bottom, var(--highlight-color), var(--accent-color));
+    -webkit-background-clip: text;
+    color: transparent;
+    text-shadow: 2px 2px 10px var(--highlight-color);
+}
+
+.hero-content {
+    text-align: center;
+    z-index: 10;
+    padding-bottom: 2rem;
+}
+
+/* === SECCIÓN PERSONAJES === */
+.section-label {
+    font-size: 1.4rem;
+    color: var(--accent-color);
+    text-transform: uppercase;
+    padding: 1rem;
+    letter-spacing: 2px;
+    text-shadow: 1px 1px 3px var(--highlight-color);
+}
+
+.scroll-x {
+    display: flex;
+    gap: 1.5rem;
+    overflow-x: auto;
+    padding: 1rem 5% 2rem;
+    scrollbar-width: thin;
+    scrollbar-color: var(--accent-color) var(--bg-dark);
+}
+
+.scroll-x::-webkit-scrollbar {
+    height: 6px;
+}
+
+.scroll-x::-webkit-scrollbar-thumb {
+    background-color: var(--accent-color);
+    border-radius: 3px;
+}
+
+.char-node {
+    flex: 0 0 auto;
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.char-node:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 15px var(--highlight-color);
+}
+
+.char-node img {
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.char-node span {
+    display: block;
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 1rem;
+}
+
+/* === CARDS (NETFLIX STYLE) === */
+.media-grid {
+    display: flex;
+    gap: 1rem;
+    padding: 2rem 5%;
+    overflow-x: auto;
+}
+
+.netflix-card {
+    min-width: 260px;
+    height: 150px;
+    border-radius: 12px;
+    position: relative;
+    overflow: hidden;
+    border: 3px solid var(--border-color);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 0 10px var(--accent-color);
+}
+
+.netflix-card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 20px var(--highlight-color);
+}
+
+.netflix-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.netflix-card .info {
+    position: absolute;
+    bottom: 0;
+    background: linear-gradient(transparent, rgba(0, 0, 0, 0.8));
+    width: 100%;
+    padding: 10px;
+    font-size: 1rem;
+    font-weight: bold;
+    text-align: center;
+    color: var(--accent-color);
+}
+
+/* === ÁRBOL DE DATOS (WIKI) === */
+.wiki-tree {
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    padding: 2rem;
+    margin: 1rem 5%;
+}
+
+.node-item {
+    margin-bottom: 1rem;
+    padding-left: 15px;
+    border-left: 3px solid var(--border-color);
+}
+
+.node-trigger {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    cursor: pointer;
+    font-family: var(--font-family-main);
+    padding: 10px;
+    font-size: 1.1rem;
+    color: var(--accent-color);
+}
+
+.node-trigger:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+}
+
+.node-content {
+    max-height: 0;
+    overflow: hidden;
+    font-size: 1rem;
+    color: var(--text-color);
+    transition: max-height 0.3s ease;
+}
+
+.node-item.open > .node-content {
+    max-height: 300px;
+    padding: 10px 0;
+}
+
+.node-item.highlight {
+    border-left-color: var(--highlight-color);
+    background-color: rgba(231, 76, 60, 0.1);
+}
+
+/* === CRONISTA (IA NARRATIVA) === */
+#narrator {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    color: var(--text-color);
+    border: 2px solid var(--accent-color);
+    border-radius: 15px;
+    padding: 1rem 2rem;
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+    z-index: 1000;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
+}
+
+#narrator.active {
+    opacity: 1;
+    pointer-events: all;
+}
+
+.ia-icon {
+    color: var(--highlight-color);
+    font-size: 1.5rem;
+    animation: pulse 2s infinite;
+}
+
+.ia-text {
+    font-family: var(--font-family-sub);
+    font-size: 1rem;
+}
+
+/* === ANIMACIONES === */
+@keyframes pulse {
+    50% {
+        opacity: 0.5;
+    }
+}
+
+@keyframes glitch {
+    0% {
+        transform: translate(0);
+    }
+    33% {
+        transform: translate(-5px, 2px);
+    }
+    66% {
+        transform: translate(5px, -2px);
+    }
+}
+
+body.corrupt {
+    animation: glitch 0.3s infinite;
+    filter: hue-rotate(90deg) contrast(1.5);
+}
+
+/* === MEDIA QUERIES (RESPONSIVE) === */
+@media (max-width: 768px) {
+    .hero {
+        height: 60vh;
+    }
+
+    .hero-title {
+        font-size: clamp(2rem, 6vw, 4rem);
+    }
+
+    .media-grid {
+        flex-direction: column;
+    }
+
+    .scroll-x {
+        flex-direction: column;
+    }
+}
